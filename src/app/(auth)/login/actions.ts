@@ -3,13 +3,8 @@
 import { redirect } from "next/navigation";
 import { validateLogin } from "@/lib/validation/auth";
 import { setSession } from "@/lib/auth/session";
-import type { LoginState, TokenPair } from "@/types/auth";
-
-function safeRedirect(value: FormDataEntryValue | null): string {
-  const path = typeof value === "string" ? value : "";
-  // Empêche les redirections ouvertes vers un autre domaine
-  return path.startsWith("/") && !path.startsWith("//") ? path : "/dashboard";
-}
+import { safePath } from "@/lib/auth/safe-path";
+import type { LoginState, TokenPair } from "@/types/authentification";
 
 export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const identifier = String(formData.get("identifier") ?? "");
@@ -45,6 +40,5 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const tokens = (await response.json()) as TokenPair;
   await setSession(tokens.access, tokens.refresh, data.remember);
 
-  
-  redirect(safeRedirect(formData.get("next")));
+  redirect(safePath(formData.get("next")) ?? "/dashboard");
 }

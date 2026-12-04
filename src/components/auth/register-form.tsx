@@ -7,7 +7,7 @@ import { TextField } from "@/components/forms/text-field";
 import { PasswordField } from "@/components/forms/password-field";
 import { registerAction } from "@/app/(auth)/register/actions";
 import { readRegisterForm, validateRegister, type RegisterFieldErrors } from "@/lib/validation/auth";
-import type { RegisterState } from "@/types/auth";
+import type { RegisterState } from "@/types/authentification";
 
 const initialState: RegisterState = {};
 

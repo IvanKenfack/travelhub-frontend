@@ -1,5 +1,5 @@
 import "server-only";
-import type { Paginated, Statut, Voyage, VoyageInput } from "@/types/trip";
+import type { Paginated, Statut, Voyage, VoyageInput } from "@/types/voyage";
 import { apiFetch } from "./rest";
 
 type TripId = number | string;

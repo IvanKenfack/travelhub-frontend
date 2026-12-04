@@ -41,6 +41,7 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isAuthPage = AUTH_PAGES.includes(pathname);
   const refresh = request.cookies.get(REFRESH_COOKIE)?.value;
+  const hadSession = request.cookies.has(ACCESS_COOKIE) || refresh !== undefined;
 
   // 1. Déterminer l'état de la session
   let loggedIn = isFresh(request.cookies.get(ACCESS_COOKIE)?.value);
@@ -64,6 +65,7 @@ export async function proxy(request: NextRequest) {
   if (loggedOut && !isAuthPage) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", pathname + search);
+    if (hadSession) url.searchParams.set("expired", "1");
     response = NextResponse.redirect(url);
   } else if (loggedIn && isAuthPage) {
     response = NextResponse.redirect(new URL("/dashboard", request.url));
