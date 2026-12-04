@@ -1,5 +1,5 @@
 import type { Destination } from "./destination";
-import type { Participation, Utilisateur } from "./user";
+import type { Participation, Utilisateur } from "./utilisateur";
 
 // Doit correspondre exactement à Django, accents et majuscules compris
 export type Statut = "En cours" | "programmé" | "Terminé";
@@ -25,6 +25,9 @@ export interface VoyageDetail extends VoyageInput {
   participations: Participation[];
   Destinations: Destination[];
 }
+
+// GraphQL : mesVoyages, sans les participants
+export type VoyageApercu = Omit<VoyageDetail, "proprietaire" | "participations">;
 
 // Les listes REST sont paginées (10 par page)
 export interface Paginated<T> {

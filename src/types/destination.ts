@@ -1,4 +1,4 @@
-import type { Activite } from "./activity";
+import type { Activite } from "./activite";
 
 // GraphQL
 export interface Destination {

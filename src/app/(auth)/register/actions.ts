@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { readRegisterForm, validateRegister, type RegisterInput } from "@/lib/validation/auth";
 import { setSession } from "@/lib/auth/session";
-import type { RegisterState, TokenPair } from "@/types/auth";
+import type { RegisterState, TokenPair } from "@/types/authentification";
 
 // Champs Django → champs du formulaire
 const FIELD_MAP: Record<string, keyof RegisterInput> = {

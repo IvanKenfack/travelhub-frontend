@@ -5,5 +5,5 @@ import { clearSession } from "@/lib/auth/session";
 // Utiliser redirect("/session-expired"), jamais <Link> (le préchargement déconnecterait l'utilisateur).
 export async function GET() {
   await clearSession();
-  redirect("/login");
+  redirect("/login?expired=1");
 }
