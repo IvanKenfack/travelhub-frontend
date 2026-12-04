@@ -17,11 +17,11 @@ export function Topbar() {
       <div className="lg:hidden">
         <Brand />
       </div>
-      <div className="hidden min-w-0 lg:block">
+      <div className="hidden shrink-0 lg:block">
         <Breadcrumbs />
       </div>
 
-      <Form action="/trips" role="search" className="relative ml-auto hidden w-80 md:block">
+      <Form action="/trips" role="search" className="relative ml-auto hidden w-80 min-w-0 md:block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input type="search" name="q" aria-label="Rechercher un voyage" placeholder="Rechercher un voyage…" className="h-[38px] bg-card pl-9" />
       </Form>

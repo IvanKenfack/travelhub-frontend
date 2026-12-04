@@ -11,7 +11,7 @@ const COLORS: Record<Statut, string> = {
 
 export function StatusBadge({ statut, detail }: { statut: Statut; detail?: string }) {
   return (
-    <Badge className={cn("h-[22px] gap-1.5 px-2.5 text-[11.5px] font-semibold", COLORS[statut])}>
+    <Badge className={cn("h-[22px] gap-1.5 px-2.5 text-[11.5px] sm:h-[26px] sm:text-[13px] font-semibold", COLORS[statut])}>
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {STATUT_LABELS[statut]}
       {detail && ` · ${detail}`}

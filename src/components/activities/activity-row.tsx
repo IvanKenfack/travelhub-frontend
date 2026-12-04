@@ -15,13 +15,13 @@ export function ActivityRow({ activity, when, place }: { activity: Activite; whe
   const cost = activity.cout > 0 ? formatMoney(activity.cout) : "Gratuit";
 
   return (
-    <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-      <IconTile icon={icon} tone={tone} className="size-[34px]" />
+    <li className="flex items-center gap-3 py-3 sm:gap-3.5 sm:py-3.5 first:pt-0 last:pb-0">
+      <IconTile icon={icon} tone={tone} className="size-[34px] sm:size-10 sm:[&_svg]:size-5" />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium">{activity.nom}</p>
-        <p className="truncate text-xs text-muted-foreground">{[label, place, cost].filter(Boolean).join(" · ")}</p>
+        <p className="line-clamp-2 font-medium break-words sm:text-base">{activity.nom}</p>
+        <p className="line-clamp-2 text-xs break-words text-muted-foreground sm:text-sm">{[label, place, cost].filter(Boolean).join(" · ")}</p>
       </div>
-      <span className="text-xs font-semibold whitespace-nowrap text-muted-foreground">{when}</span>
+      <span className="text-xs font-semibold whitespace-nowrap text-muted-foreground sm:text-sm">{when}</span>
     </li>
   );
 }

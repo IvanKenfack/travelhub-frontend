@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 
 function initials(name: string): string {
   const words = name.trim().split(/\s+/);
@@ -6,10 +7,10 @@ function initials(name: string): string {
   return letters.toUpperCase();
 }
 
-export function UserAvatar({ name }: { name: string }) {
+export function UserAvatar({ name, large = false }: { name: string; large?: boolean }) {
   return (
-    <Avatar className="size-[34px]">
-      <AvatarFallback className="bg-[linear-gradient(135deg,#f26b3a,#f59e0b)] text-xs font-bold text-white">
+    <Avatar className={large ? "size-10" : "size-[34px]"}>
+      <AvatarFallback className={cn("bg-[linear-gradient(135deg,#f26b3a,#f59e0b)] text-xs font-bold text-white", large && "text-sm")}>
         {initials(name)}
       </AvatarFallback>
     </Avatar>

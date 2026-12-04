@@ -39,7 +39,7 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge statut={trip.statut} />
-              <span className="flex h-[22px] items-center gap-1.5 rounded-full bg-black/35 px-2.5 text-[11.5px] font-semibold">
+              <span className="flex h-[22px] items-center gap-1.5 rounded-full bg-black/35 px-2.5 text-[11.5px] font-semibold sm:h-[26px] sm:text-[13px]">
                 <Users className="size-3" />
                 {plural(trip.participations.length, "voyageur")}
               </span>
