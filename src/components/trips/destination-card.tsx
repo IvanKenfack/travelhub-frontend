@@ -18,8 +18,8 @@ export function DestinationCard({ tripId, destination, step }: { tripId: string;
         <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-white">{step}</span>
         <TripCover tripId={destination.idDestination} className="size-14 shrink-0 rounded-xl sm:h-[72px] sm:w-24" />
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="truncate text-[15px] font-semibold">
-            {destination.ville} <span className="ml-1 text-xs font-normal text-muted-foreground">{destination.pays}</span>
+          <h3 className="truncate text-[15px] font-semibold sm:text-lg">
+            {destination.ville} <span className="ml-1 text-xs font-normal sm:text-sm text-muted-foreground">{destination.pays}</span>
           </h3>
           <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
             <Calendar className="size-3.5 shrink-0" />

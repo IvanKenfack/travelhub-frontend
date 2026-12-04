@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Crumb {
   label: string;
@@ -30,11 +31,12 @@ export function Breadcrumbs() {
     <nav aria-label="Fil d’Ariane" className="flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground">
       {crumbs.map((crumb, i) => (
         <Fragment key={crumb.href}>
-          {i > 0 && <ChevronRight aria-hidden className="size-3.5" />}
+          {i > 0 && <ChevronRight aria-hidden className={cn("size-3.5", i === 1 && "max-xl:hidden")} />}
           {i === crumbs.length - 1 ? (
             <span aria-current="page" className="font-semibold text-foreground">{crumb.label}</span>
           ) : (
-            <Link href={crumb.href} className="hover:text-foreground">{crumb.label}</Link>
+            // Le premier lien est aussi dans la barre latérale : masqué si la place manque
+            <Link href={crumb.href} className={cn("hover:text-foreground", i === 0 && "max-xl:hidden")}>{crumb.label}</Link>
           )}
         </Fragment>
       ))}

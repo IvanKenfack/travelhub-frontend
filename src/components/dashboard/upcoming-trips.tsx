@@ -17,17 +17,17 @@ function departure(days: number) {
 
 export function UpcomingTrips({ trips, today }: { trips: VoyageApercu[]; today: string }) {
   return (
-    <Card className="h-full [--card-spacing:--spacing(5)]">
+    <Card className="h-full [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle className="text-[17px] font-semibold">Prochains voyages</CardTitle>
-        <CardDescription>Vos voyages planifiés, du plus proche au plus lointain</CardDescription>
+        <CardTitle className="text-lg font-semibold sm:text-xl">Prochains voyages</CardTitle>
+        <CardDescription className="sm:text-[15px]">Vos voyages planifiés, du plus proche au plus lointain</CardDescription>
         <CardAction>
-          <Link href="/trips" className={buttonVariants({ variant: "outline", className: "bg-card" })}>Tout voir</Link>
+          <Link href="/trips" className={buttonVariants({ variant: "outline", className: "bg-card sm:h-9 sm:px-3.5 sm:text-[15px]" })}>Tout voir</Link>
         </CardAction>
       </CardHeader>
-      <CardContent className="px-2.5">
+      <CardContent className="px-2.5 sm:px-3.5">
         {trips.length === 0 ? (
-          <p className="py-6 text-center text-muted-foreground">Aucun voyage planifié pour le moment.</p>
+          <p className="py-6 text-center text-muted-foreground sm:text-base">Aucun voyage planifié pour le moment.</p>
         ) : (
           <ul className="divide-y">
             {trips.slice(0, MAX_TRIPS).map((trip) => (
@@ -36,14 +36,17 @@ export function UpcomingTrips({ trips, today }: { trips: VoyageApercu[]; today: 
                   href={`/trips/${trip.idVoyage}`}
                   className="flex items-center gap-3 rounded-lg p-2.5 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <TripCover tripId={trip.idVoyage} className="size-14 shrink-0 rounded-xl" />
+                  <TripCover tripId={trip.idVoyage} className="size-14 shrink-0 sm:size-16 rounded-xl" />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="truncate font-semibold">{trip.titre}</p>
-                    <p className="text-xs text-muted-foreground">{formatDateRange(trip.dateDebut, trip.dateFin)}</p>
+                    <p className="line-clamp-2 font-semibold break-words sm:text-base">{trip.titre}</p>
+                    <p className="text-xs text-muted-foreground sm:text-sm">
+                      {formatDateRange(trip.dateDebut, trip.dateFin)}
+                      {" "}
+                      <span className="hidden whitespace-nowrap sm:inline">· {plural(trip.Destinations.length, "destination")}</span>
+                    </p>
                     <div className="sm:hidden"><StatusBadge statut={trip.statut} /></div>
                   </div>
-                  <span className="hidden w-28 text-[13px] md:block">{plural(trip.Destinations.length, "destination")}</span>
-                  <span className="hidden w-28 text-[13px] text-muted-foreground md:block">{departure(daysBetween(today, trip.dateDebut))}</span>
+                  <span className="hidden shrink-0 text-[15px] text-muted-foreground md:block">{departure(daysBetween(today, trip.dateDebut))}</span>
                   <div className="hidden sm:block"><StatusBadge statut={trip.statut} /></div>
                   <ChevronRight aria-hidden className="size-4 shrink-0" />
                 </Link>
