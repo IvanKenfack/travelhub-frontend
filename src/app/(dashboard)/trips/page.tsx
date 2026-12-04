@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { TripsExplorer } from "@/components/trips/trips-explorer";
 import { buttonVariants } from "@/components/ui/button";
 import { getTrips } from "@/lib/api/trips";
+import { getTripCovers } from "@/lib/supabase/images";
 import { toTripItems } from "@/lib/trips";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
 
   // REST pour les voyages ; les villes viennent de la requête GraphQL déjà faite par le layout
   const [trips, dashboard] = await Promise.all([getTrips(), getLayoutData()]);
+  const covers = await getTripCovers(trips.map((trip) => trip.id_voyage));
 
   return (
     <div className="space-y-6">
@@ -36,7 +38,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
         />
       ) : (
         // key : une nouvelle recherche depuis la barre supérieure remplace le filtre actuel
-        <TripsExplorer key={query} trips={toTripItems(trips, dashboard)} initialQuery={query} />
+        <TripsExplorer key={query} trips={toTripItems(trips, dashboard, covers)} initialQuery={query} />
       )}
     </div>
   );

@@ -7,12 +7,12 @@ import { tripProgress } from "@/lib/dashboard";
 import { formatDateRange, plural } from "@/lib/format";
 import type { VoyageApercu } from "@/types/voyage";
 
-export function CurrentTripCard({ trip, today }: { trip: VoyageApercu; today: string }) {
+export function CurrentTripCard({ trip, cover, today }: { trip: VoyageApercu; cover?: string; today: string }) {
   const progress = tripProgress(trip, today);
 
   return (
     <Link href={`/trips/${trip.idVoyage}`} className="block h-full rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-      <TripCover tripId={trip.idVoyage} mountains className="h-full min-h-[200px] rounded-xl lg:min-h-[370px]">
+      <TripCover tripId={trip.idVoyage} image={cover} sizes="(min-width: 1280px) 50vw, 100vw" mountains className="h-full min-h-[200px] rounded-xl lg:min-h-[370px]">
         <div className="flex h-full min-h-[inherit] flex-col justify-between gap-8 p-4 text-white sm:p-7">
           <StatusBadge statut={trip.statut} detail={progress && `Jour ${progress.day}/${progress.total}`} />
           <div>

@@ -11,18 +11,22 @@ export const STATUT_LABELS: Record<Statut, string> = {
 
 export interface TripItem extends Voyage {
   canEdit: boolean;
+  /** Photo de couverture (Supabase) */
+  cover?: string;
   /** Absent si GraphQL n'a pas répondu : la carte s'affiche sans ces informations */
   details?: { cities: string[]; activities: number; cost: number };
 }
 
-/** Complète les voyages REST avec les destinations déjà chargées en GraphQL */
-export function toTripItems(trips: Voyage[], dashboard: DashboardData | null): TripItem[] {
+/** Complète les voyages REST avec les destinations déjà chargées en GraphQL et les photos Supabase */
+export function toTripItems(trips: Voyage[], dashboard: DashboardData | null, covers: Record<string, string>): TripItem[] {
   const byId = new Map(dashboard?.mesVoyages.map((t) => [Number(t.idVoyage), t]));
   return trips.map((trip) => {
     const extra = byId.get(trip.id_voyage);
-    if (!extra) return { ...trip, canEdit: true }; // Django refusera si ce n'est pas permis
+    const cover = covers[trip.id_voyage];
+    if (!extra) return { ...trip, cover, canEdit: true }; // Django refusera si ce n'est pas permis
     return {
       ...trip,
+      cover,
       canEdit: extra.proprietaire?.idUtilisateur === dashboard?.moi.idUtilisateur,
       details: {
         cities: extra.Destinations.map((d) => d.ville),

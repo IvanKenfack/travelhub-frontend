@@ -63,8 +63,6 @@ Navigation et documentation
   [ ] CORS_ALLOWED_ORIGINS ne contient que localhost:3000. Ajouter le domaine
       Vercel seulement si le navigateur appelle Django directement (actuellement,
       tous les appels passent par le serveur Next.js).
-  [ ] Images (Supabase) : aucun champ image_url dans Voyage ni Destination.
-      L'ajouter, ou conserver les URL dans une table Supabase.
   [ ] Budget : le champ n'existe pas dans Voyage. L'ajouter ou le retirer du
       formulaire prévu dans le prototype.
   [ ] Facultatif : REFRESH_TOKEN_LIFETIME est de 1 jour, alors que le cookie
@@ -85,3 +83,7 @@ Navigation et documentation
   - Dates d'un voyage : vérifiées par le formulaire et par la Server Action, pour
     afficher l'erreur sans attendre Django, qui les vérifie aussi.
   - Destinations imbriquées et leurs dates : disponibles en GraphQL seulement.
+  - Photos des voyages : fichiers dans le bucket Supabase trip-images, chemins dans
+    la table Supabase trip_images (trip_id = id_voyage). Aucun champ ajouté à Django.
+    Avant chaque ajout ou suppression, la Server Action demande à Django si
+    l'utilisateur est propriétaire du voyage ; la clé secrète reste sur le serveur.

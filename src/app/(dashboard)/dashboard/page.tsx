@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
 import { getDashboard } from "@/lib/api/dashboard";
 import { summarizeTrips } from "@/lib/dashboard";
+import { getTripCovers } from "@/lib/supabase/images";
 import { daysBetween, formatMoney, plural, todayIso } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ export default async function DashboardPage() {
   const { moi, mesVoyages } = await getDashboard();
   const today = todayIso();
   const { current, upcoming, nextActivities, stats } = summarizeTrips(mesVoyages, today);
+  const covers = await getTripCovers(mesVoyages.map((trip) => trip.idVoyage));
 
   const firstName = moi.nom.trim().split(/\s+/)[0] || moi.username;
   const daysLeft = upcoming[0] && daysBetween(today, upcoming[0].dateDebut);
@@ -67,13 +69,13 @@ export default async function DashboardPage() {
           {current && (
             // Sur mobile, le voyage en cours passe avant les statistiques
             <section aria-label="Voyage en cours" className="order-first grid gap-5 xl:order-none xl:grid-cols-[1.65fr_1fr]">
-              <CurrentTripCard trip={current} today={today} />
+              <CurrentTripCard trip={current} cover={covers[current.idVoyage]} today={today} />
               <ActivitiesCard activities={nextActivities} today={today} />
             </section>
           )}
 
           <div className="grid gap-5 xl:grid-cols-[1.65fr_1fr]">
-            <UpcomingTrips trips={upcoming} today={today} />
+            <UpcomingTrips trips={upcoming} covers={covers} today={today} />
             <QuickActions currentTripId={current?.idVoyage} nextTripId={upcoming[0]?.idVoyage} />
           </div>
         </div>

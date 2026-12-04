@@ -15,7 +15,11 @@ function departure(days: number) {
   return `Dans ${days} jours`;
 }
 
-export function UpcomingTrips({ trips, today }: { trips: VoyageApercu[]; today: string }) {
+export function UpcomingTrips({ trips, covers, today }: {
+  trips: VoyageApercu[];
+  covers: Record<string, string>;
+  today: string;
+}) {
   return (
     <Card className="h-full [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">
       <CardHeader>
@@ -36,7 +40,7 @@ export function UpcomingTrips({ trips, today }: { trips: VoyageApercu[]; today: 
                   href={`/trips/${trip.idVoyage}`}
                   className="flex items-center gap-3 rounded-lg p-2.5 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <TripCover tripId={trip.idVoyage} className="size-14 shrink-0 sm:size-16 rounded-xl" />
+                  <TripCover tripId={trip.idVoyage} image={covers[trip.idVoyage]} sizes="64px" className="size-14 shrink-0 sm:size-16 rounded-xl" />
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="line-clamp-2 font-semibold break-words sm:text-base">{trip.titre}</p>
                     <p className="text-xs text-muted-foreground sm:text-sm">
