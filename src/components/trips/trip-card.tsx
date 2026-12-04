@@ -14,7 +14,7 @@ export function TripCard({ trip }: { trip: TripItem }) {
 
   return (
     <article className="relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-shadow focus-within:ring-3 focus-within:ring-ring/50 hover:shadow-md">
-      <TripCover tripId={trip.id_voyage} mountains className="h-[150px]">
+      <TripCover tripId={trip.id_voyage} image={trip.cover} sizes="(min-width: 1280px) 30vw, (min-width: 640px) 50vw, 100vw" mountains className="h-[150px]">
         <div className="flex h-full flex-col justify-between p-3 text-white">
           <StatusBadge statut={trip.statut} />
           <p className="flex items-center gap-2 text-[13px] font-semibold">

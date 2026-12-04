@@ -7,10 +7,12 @@ import { DestinationCard } from "@/components/trips/destination-card";
 import { StatusBadge } from "@/components/trips/status-badge";
 import { TripActions } from "@/components/trips/trip-actions";
 import { TripCover } from "@/components/trips/trip-cover";
+import { TripGallery } from "@/components/trips/trip-gallery";
 import { TripSummary } from "@/components/trips/trip-summary";
 import { ApiError } from "@/lib/api/errors";
 import { getTripDetail } from "@/lib/api/trips";
 import { formatDateRange, plural } from "@/lib/format";
+import { getTripImages } from "@/lib/supabase/images";
 
 export const metadata: Metadata = { title: "Voyage · TravelHub" };
 
@@ -23,11 +25,14 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
     throw error;
   });
 
+  // Après getTripDetail : Django a confirmé que l'utilisateur peut voir ce voyage
+  const images = await getTripImages(Number(trip.idVoyage));
+  const cover = images?.find((image) => image.isCover)?.url;
   const destinations = [...trip.Destinations].sort((a, b) => a.dateArrivee.localeCompare(b.dateArrivee));
 
   return (
     <div className="space-y-6">
-      <TripCover tripId={trip.idVoyage} mountains className="rounded-xl">
+      <TripCover tripId={trip.idVoyage} image={cover} sizes="(min-width: 1024px) 80vw, 100vw" mountains className="rounded-xl">
         <div className="flex min-h-[230px] flex-col justify-between gap-8 p-4 text-white sm:p-6">
           <div className="flex justify-between gap-3">
             <Link href="/trips" className="inline-flex h-9 items-center gap-2 rounded-lg bg-black/35 px-3 text-sm font-medium outline-none hover:bg-black/50 focus-visible:ring-3 focus-visible:ring-white/60">
@@ -69,7 +74,10 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
             </ol>
           )}
         </section>
-        <TripSummary trip={trip} />
+        <div className="min-w-0 space-y-5">
+          <TripSummary trip={trip} />
+          <TripGallery tripId={Number(trip.idVoyage)} titre={trip.titre} images={images} canEdit={isOwner} />
+        </div>
       </div>
     </div>
   );
