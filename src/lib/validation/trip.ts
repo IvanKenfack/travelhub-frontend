@@ -42,7 +42,7 @@ export function validateTrip(
   const result = validateWith<VoyageInput>(tripSchema, input);
   const errors: TripFieldErrors = result.errors ?? {};
 
-  // L'API REST ne compare pas les dates. Vérifié à part pour s'afficher en même temps
+  // Django le vérifie aussi. Vérifié ici, à part, pour s'afficher en même temps
   // que les autres erreurs ; le format AAAA-MM-JJ se compare comme du texte.
   if (!errors.dateDebut && !errors.dateFin && input.dateFin < input.dateDebut) {
     return { data: null, errors: { ...errors, dateFin: "La date de retour ne peut pas précéder la date de départ." } };
