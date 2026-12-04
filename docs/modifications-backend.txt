@@ -31,6 +31,18 @@ Sécurité
       * Justification : cette clé signe les jetons JWT ; la connaître permettrait
         de se connecter à la place de n'importe quel utilisateur.
 
+API REST des voyages
+  - 4 déc. (98644f5, PR no 2 du dépôt TravelHub) : trois corrections.
+      * Dates : VoyageSerializer.validate() refuse une date de fin antérieure à
+        la date de début, y compris lorsqu'un PATCH n'envoie qu'une des deux
+        dates. GraphQL le faisait déjà.
+      * Suppression : VoyageViewSet.perform_destroy() supprime aussi les activités
+        du voyage, sauf celles qui servent à un autre voyage. Avant, elles
+        restaient dans la base (relation plusieurs-à-plusieurs, sans cascade).
+      * Langue : LANGUAGE_CODE = 'fr' ; les messages de validation affichés par le
+        front-end sont en français, tout comme l'administration Django.
+      * Tests : 5 ajoutés, 167 réussis au total (sur SQLite). Aucune migration.
+
 Données de démonstration
   - 1er nov. (a75dcc5) : charger_donnees ignore le superutilisateur lorsqu'il
     vérifie si des données existent déjà.
@@ -48,9 +60,6 @@ Navigation et documentation
 --------------------------------------------------------------------------------
 2. À FAIRE OU À DÉCIDER (NON RÉALISÉ : ne pas présenter comme fait)
 --------------------------------------------------------------------------------
-  [ ] Dates d'un voyage : l'API REST accepte une date de fin antérieure à la date
-      de début (GraphQL la refuse). Ajouter validate() dans VoyageSerializer.
-  [ ] Messages de validation en anglais : LANGUAGE_CODE = 'en-us' → 'fr'.
   [ ] CORS_ALLOWED_ORIGINS ne contient que localhost:3000. Ajouter le domaine
       Vercel seulement si le navigateur appelle Django directement (actuellement,
       tous les appels passent par le serveur Next.js).
@@ -73,4 +82,6 @@ Navigation et documentation
     toutes les pages.
   - Météo et pays : disponibles en REST seulement
     (/api/destination/{id}/meteo/ et /api/destination/{id}/pays/).
+  - Dates d'un voyage : vérifiées par le formulaire et par la Server Action, pour
+    afficher l'erreur sans attendre Django, qui les vérifie aussi.
   - Destinations imbriquées et leurs dates : disponibles en GraphQL seulement.

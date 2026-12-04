@@ -27,7 +27,9 @@ export interface VoyageDetail extends VoyageInput {
 }
 
 // GraphQL : mesVoyages, sans les participants
-export type VoyageApercu = Omit<VoyageDetail, "proprietaire" | "participations">;
+export interface VoyageApercu extends Omit<VoyageDetail, "proprietaire" | "participations"> {
+  proprietaire: Pick<Utilisateur, "idUtilisateur"> | null;
+}
 
 // Les listes REST sont paginées (10 par page)
 export interface Paginated<T> {

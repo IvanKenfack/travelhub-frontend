@@ -1,21 +1,7 @@
 // Pour la validation des formulaires d'authentification (connexion et inscription), on utilise la bibliothèque Zod pour définir les schémas de validation. Le code ci-dessous inclut les définitions des schémas, les types associés, ainsi que des fonctions utilitaires pour valider les entrées et lire les données des formulaires.
 import { z } from "zod";
 
-type FieldErrors<T> = Partial<Record<keyof T, string>>;
-
-function validateWith<T>(schema: z.ZodType<T>, input: unknown):
-  | { data: T; errors: null }
-  | { data: null; errors: FieldErrors<T> } {
-  const result = schema.safeParse(input);
-  if (result.success) return { data: result.data, errors: null };
-
-  const errors: FieldErrors<T> = {};
-  for (const issue of result.error.issues) {
-    const key = issue.path[0] as keyof T | undefined;
-    if (key !== undefined && !errors[key]) errors[key] = issue.message;
-  }
-  return { data: null, errors };
-}
+import { validateWith, type FieldErrors } from "./validate";
 
 /* ---------- Connexion ---------- */
 
