@@ -23,7 +23,8 @@ export async function gqlFetch<T>(query: string, variables: Record<string, unkno
   const message = result?.errors?.[0]?.message;
   // Jeton refusé : contrairement à REST, Django ne renvoie pas de 401 ici
   if (message === "Authentification requise.") redirect("/session-expired");
-  if (message) throw new ApiError(400, message);
+  // « Voyage introuvable. », « Destination introuvable. »… : équivalent d'un 404 en REST
+  if (message) throw new ApiError(message.endsWith("introuvable.") ? 404 : 400, message);
   if (!ok) throw toApiError(status, undefined);
   if (!result?.data) throw new ApiError(status, "Réponse illisible du serveur TravelHub.");
   return result.data;

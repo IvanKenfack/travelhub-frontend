@@ -1,5 +1,7 @@
 import "server-only";
-import type { Paginated, Statut, Voyage, VoyageInput } from "@/types/voyage";
+import type { Utilisateur } from "@/types/utilisateur";
+import type { Paginated, Statut, Voyage, VoyageDetail, VoyageInput } from "@/types/voyage";
+import { gqlFetch } from "./graphql";
 import { apiFetch } from "./rest";
 
 type TripId = number | string;
@@ -23,7 +25,7 @@ export async function getTrips(filters: { statut?: Statut } = {}): Promise<Voyag
   return trips;
 }
 
-/** Sans les destinations : elles viennent de GraphQL (VoyageDetail) */
+/** Sans les destinations : voir getTripDetail */
 export function getTrip(id: TripId): Promise<Voyage> {
   return apiFetch<Voyage>(tripPath(id));
 }
@@ -39,4 +41,28 @@ export function updateTrip(id: TripId, input: Partial<VoyageInput>): Promise<Voy
 
 export function deleteTrip(id: TripId): Promise<void> {
   return apiFetch<void>(tripPath(id), { method: "DELETE" });
+}
+
+const TRIP_DETAIL_QUERY = /* GraphQL */ `
+  query VoyageDetail($id: ID!) {
+    moi { idUtilisateur }
+    voyage(id: $id) {
+      idVoyage titre description dateDebut dateFin statut coutTotal
+      proprietaire { idUtilisateur username nom email }
+      participations { role utilisateur { idUtilisateur username nom email } }
+      Destinations {
+        idDestination ville pays dateArrivee dateDepart
+        Activite { idActivite nom description date cout categorie }
+      }
+    }
+  }
+`;
+
+/** GraphQL : le voyage, ses destinations et leurs activités en une seule requête */
+export async function getTripDetail(id: string) {
+  const { moi, voyage } = await gqlFetch<{
+    moi: Pick<Utilisateur, "idUtilisateur">;
+    voyage: VoyageDetail;
+  }>(TRIP_DETAIL_QUERY, { id });
+  return { trip: voyage, isOwner: voyage.proprietaire?.idUtilisateur === moi.idUtilisateur };
 }

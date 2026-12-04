@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Form from "next/form";
 import Link from "next/link";
 import { Plus, Search } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Brand } from "./brand";
 import { getLayoutData } from "./layout-data";
-import { SectionTitle } from "./section-title";
+import { Breadcrumbs } from "./breadcrumbs";
 import { UserMenu } from "./user-menu";
 
 export function Topbar() {
@@ -16,14 +17,14 @@ export function Topbar() {
       <div className="lg:hidden">
         <Brand />
       </div>
-      <div className="hidden lg:block">
-        <SectionTitle />
+      <div className="hidden min-w-0 lg:block">
+        <Breadcrumbs />
       </div>
 
-      <form action="/trips" role="search" className="relative ml-auto hidden w-80 md:block">
+      <Form action="/trips" role="search" className="relative ml-auto hidden w-80 md:block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input type="search" name="q" aria-label="Rechercher un voyage" placeholder="Rechercher un voyage…" className="h-[38px] bg-card pl-9" />
-      </form>
+      </Form>
 
       <Link href="/trips/new" className={cn(buttonVariants(), "hidden h-[38px] px-4 lg:inline-flex")}>
         <Plus />
