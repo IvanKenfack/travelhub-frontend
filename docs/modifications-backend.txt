@@ -1,0 +1,69 @@
+================================================================================
+  MODIFICATIONS DU BACK-END DJANGO (TP1) — NOTES POUR LE RAPPORT DU TP2
+================================================================================
+  Dernière mise à jour : 4 décembre 2026
+  Source : historique Git du TP1, après la remise du 30 octobre 2026 (70a2c2f)
+  Déplacer un point de la section 2 vers la section 1 une fois réalisé.
+
+
+--------------------------------------------------------------------------------
+1. MODIFICATIONS RÉALISÉES
+--------------------------------------------------------------------------------
+
+Déploiement
+  - 31 oct. (8442107) : préparation du déploiement.
+      * Dockerfile, build.sh et fly.toml ; gunicorn comme serveur.
+      * settings.py : SECRET_KEY, DEBUG et hôtes lus dans l'environnement ;
+        CSRF_TRUSTED_ORIGINS et HTTPS derrière un proxy.
+      * WhiteNoise pour servir les fichiers statiques en production.
+  - 1er nov. (21d6810) : mise à jour du script de build (build.sh).
+  - 1er nov. (62d133a) : DATABASE_URL est utilisée en priorité ; les variables
+    DB_* ne sont requises qu'en son absence (développement local).
+  - 3 déc. (3a4365b) : DATABASE_URL fictive pour collectstatic pendant la
+    construction de l'image Docker (aucune connexion à la base).
+
+Données de démonstration
+  - 1er nov. (a75dcc5) : charger_donnees ignore le superutilisateur lorsqu'il
+    vérifie si des données existent déjà.
+
+API GraphQL
+  - 1er nov. (896a6cd, cc4423d) : /graphql/ accepte le même jeton JWT que l'API
+    REST (en-tête Authorization: Bearer), ou une session Django.
+    Utilité pour le TP2 : un seul jeton pour REST et GraphQL.
+
+Navigation et documentation
+  - 3 déc. (d654596) : URL de la démo en ligne (Railway) dans le README.
+  - 3 déc. (151a359) : la racine « / » redirige vers Swagger.
+
+
+--------------------------------------------------------------------------------
+2. À FAIRE OU À DÉCIDER (NON RÉALISÉ : ne pas présenter comme fait)
+--------------------------------------------------------------------------------
+  [ ] Dates d'un voyage : l'API REST accepte une date de fin antérieure à la date
+      de début (GraphQL la refuse). Ajouter validate() dans VoyageSerializer.
+  [ ] Messages de validation en anglais : LANGUAGE_CODE = 'en-us' → 'fr'.
+  [ ] Clé secrète écrite dans le Dockerfile : la retirer, et définir une nouvelle
+      SECRET_KEY dans les variables d'environnement de Railway.
+  [ ] CORS_ALLOWED_ORIGINS ne contient que localhost:3000. Ajouter le domaine
+      Vercel seulement si le navigateur appelle Django directement (actuellement,
+      tous les appels passent par le serveur Next.js).
+  [ ] Images (Supabase) : aucun champ image_url dans Voyage ni Destination.
+      L'ajouter, ou conserver les URL dans une table Supabase.
+  [ ] Budget : le champ n'existe pas dans Voyage. L'ajouter ou le retirer du
+      formulaire prévu dans le prototype.
+  [ ] Facultatif : REFRESH_TOKEN_LIFETIME est de 1 jour, alors que le cookie
+      « Rester connecté » dure 7 jours.
+
+
+--------------------------------------------------------------------------------
+3. ADAPTATIONS FAITES CÔTÉ FRONT-END (back-end inchangé)
+--------------------------------------------------------------------------------
+  - Inscription : POST /api/utilisateur/ ; prénom et nom réunis dans « nom ».
+  - Connexion : nom d'utilisateur seulement (le courriel n'est pas accepté).
+  - Session : jetons dans des cookies httpOnly, renouvelés par src/proxy.ts via
+    /api/token/refresh/.
+  - Voyages : l'API REST renvoie 10 éléments par page ; getTrips() parcourt
+    toutes les pages.
+  - Météo et pays : disponibles en REST seulement
+    (/api/destination/{id}/meteo/ et /api/destination/{id}/pays/).
+  - Destinations imbriquées et leurs dates : disponibles en GraphQL seulement.
