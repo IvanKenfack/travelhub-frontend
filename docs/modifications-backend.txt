@@ -21,6 +21,12 @@ Déploiement
     DB_* ne sont requises qu'en son absence (développement local).
   - 3 déc. (3a4365b) : DATABASE_URL fictive pour collectstatic pendant la
     construction de l'image Docker (aucune connexion à la base).
+  - 4 déc. (c8a3e27, PR no 3 du dépôt TravelHub) : domaine Vercel du front-end
+    (https://travelhub-frontend-eight.vercel.app) ajouté à CORS_ALLOWED_ORIGINS,
+    comme le demande l'énoncé (section 3.17).
+      * CORS ne concerne que les navigateurs. Les appels du front-end passent par
+        le serveur Next.js et fonctionnaient donc déjà sans ce réglage.
+      * Tests : 2 ajoutés (front-end autorisé, autre site refusé), 169 au total.
 
 Sécurité
   - 4 déc. (594f792, PR no 1 du dépôt TravelHub) : clé secrète retirée du code.
@@ -60,9 +66,6 @@ Navigation et documentation
 --------------------------------------------------------------------------------
 2. À FAIRE OU À DÉCIDER (NON RÉALISÉ : ne pas présenter comme fait)
 --------------------------------------------------------------------------------
-  [ ] CORS_ALLOWED_ORIGINS ne contient que localhost:3000. Ajouter le domaine
-      Vercel seulement si le navigateur appelle Django directement (actuellement,
-      tous les appels passent par le serveur Next.js).
   [ ] Budget : le champ n'existe pas dans Voyage. L'ajouter ou le retirer du
       formulaire prévu dans le prototype.
   [ ] Facultatif : REFRESH_TOKEN_LIFETIME est de 1 jour, alors que le cookie
