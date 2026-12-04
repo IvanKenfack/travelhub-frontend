@@ -22,6 +22,15 @@ Déploiement
   - 3 déc. (3a4365b) : DATABASE_URL fictive pour collectstatic pendant la
     construction de l'image Docker (aucune connexion à la base).
 
+Sécurité
+  - 4 déc. (594f792, PR no 1 du dépôt TravelHub) : clé secrète retirée du code.
+      * La clé écrite dans le Dockerfile est supprimée ; une nouvelle SECRET_KEY
+        est définie dans les variables d'environnement de Railway.
+      * settings.py n'a plus de valeur par défaut : sans clé, Django refuse de
+        démarrer (DJANGO_SECRET_KEY reste acceptée dans le .env local).
+      * Justification : cette clé signe les jetons JWT ; la connaître permettrait
+        de se connecter à la place de n'importe quel utilisateur.
+
 Données de démonstration
   - 1er nov. (a75dcc5) : charger_donnees ignore le superutilisateur lorsqu'il
     vérifie si des données existent déjà.
@@ -42,8 +51,6 @@ Navigation et documentation
   [ ] Dates d'un voyage : l'API REST accepte une date de fin antérieure à la date
       de début (GraphQL la refuse). Ajouter validate() dans VoyageSerializer.
   [ ] Messages de validation en anglais : LANGUAGE_CODE = 'en-us' → 'fr'.
-  [ ] Clé secrète écrite dans le Dockerfile : la retirer, et définir une nouvelle
-      SECRET_KEY dans les variables d'environnement de Railway.
   [ ] CORS_ALLOWED_ORIGINS ne contient que localhost:3000. Ajouter le domaine
       Vercel seulement si le navigateur appelle Django directement (actuellement,
       tous les appels passent par le serveur Next.js).
