@@ -36,6 +36,12 @@ Sécurité
         démarrer (DJANGO_SECRET_KEY reste acceptée dans le .env local).
       * Justification : cette clé signe les jetons JWT ; la connaître permettrait
         de se connecter à la place de n'importe quel utilisateur.
+  - 4 déc. (d4c7742, PR no 4 du dépôt TravelHub) : REFRESH_TOKEN_LIFETIME passe de
+    1 à 7 jours, comme le cookie « Rester connecté » du front-end.
+      * Avant, il fallait se reconnecter après une journée, même avec cette case.
+      * Contrepartie : un jeton volé resterait utilisable plus longtemps ; il est
+        gardé dans un cookie httpOnly, illisible par les scripts de la page.
+      * Tests : 2 ajoutés (renouvellement avant et après 7 jours), 171 au total.
 
 API REST des voyages
   - 4 déc. (98644f5, PR no 2 du dépôt TravelHub) : trois corrections.
@@ -68,8 +74,6 @@ Navigation et documentation
 --------------------------------------------------------------------------------
   [ ] Budget : le champ n'existe pas dans Voyage. L'ajouter ou le retirer du
       formulaire prévu dans le prototype.
-  [ ] Facultatif : REFRESH_TOKEN_LIFETIME est de 1 jour, alors que le cookie
-      « Rester connecté » dure 7 jours.
 
 
 --------------------------------------------------------------------------------

@@ -19,7 +19,7 @@ export function LoginHero() {
       className="bg-[linear-gradient(180deg,#f9a8d4_0%,#fb7185_38%,#c026d3_62%,#6d28d9_80%,#140c2a_100%)]"
       mountains={{ back: "#6b21a88c", front: "#1e1036e6" }}
       decoration={<div aria-hidden className="absolute right-[18%] top-[16%] size-52 rounded-full bg-amber-200/90 blur-md" />}
-      footer="© 2026 TravelHub · INF37407 — Technologies de l’inforoute"
+      footer="© 2026 TravelHub · Sadiiia & Ivan"
     >
       <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm font-medium backdrop-blur">
         <Sparkles className="size-4" />
