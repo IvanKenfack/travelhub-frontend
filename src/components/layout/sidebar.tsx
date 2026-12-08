@@ -91,13 +91,17 @@ async function SidebarFooter() {
           )}
         </Link>
       )}
-      <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+      <Link
+        href="/profile"
+        title="Modifier mon profil"
+        className="flex items-center gap-3 rounded-xl bg-white/5 p-3 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+      >
         <UserAvatar name={name} large />
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold text-white">{name}</p>
           <p className="truncate text-[13px] text-slate-400">{moi.email}</p>
         </div>
-      </div>
+      </Link>
     </>
   );
 }

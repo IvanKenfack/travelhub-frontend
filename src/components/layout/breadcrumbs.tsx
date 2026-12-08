@@ -14,6 +14,7 @@ interface Crumb {
 function getCrumbs(pathname: string): Crumb[] {
   const [section, id, sub] = pathname.split("/").filter(Boolean);
   const crumbs: Crumb[] = [{ label: "Tableau de bord", href: "/dashboard" }];
+  if (section === "profile") crumbs.push({ label: "Mon profil", href: "/profile" });
   if (section !== "trips") return crumbs;
 
   crumbs.push({ label: "Mes voyages", href: "/trips" });

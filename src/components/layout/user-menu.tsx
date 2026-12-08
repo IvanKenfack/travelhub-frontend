@@ -1,7 +1,8 @@
 "use client";
 
 import { useTransition } from "react";
-import { LogOut } from "lucide-react";
+import Link from "next/link";
+import { LogOut, UserPen } from "lucide-react";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -26,6 +27,10 @@ export function UserMenu({ name, email }: { name: string; email?: string }) {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem className="py-2" render={<Link href="/profile" />}>
+          <UserPen />
+          Mon profil
+        </DropdownMenuItem>
         <DropdownMenuItem disabled={pending} onClick={() => startTransition(() => logoutAction())} className="py-2">
           <LogOut />
           Déconnexion
