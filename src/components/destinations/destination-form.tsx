@@ -1,0 +1,81 @@
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  createDestinationAction,
+  type DestinationFormState,
+} from "@/app/(dashboard)/trips/[id]/destinations/actions";
+import type { DestinationFormValues } from "@/lib/validation/destination";
+
+const FIELDS: {
+  name: keyof DestinationFormValues;
+  label: string;
+  type: "text" | "date";
+  placeholder?: string;
+}[] = [
+  { name: "ville", label: "Ville", type: "text", placeholder: "Kyoto" },
+  { name: "pays", label: "Pays", type: "text", placeholder: "Japon" },
+  { name: "dateArrivee", label: "Date d’arrivée", type: "date" },
+  { name: "dateDepart", label: "Date de départ", type: "date" },
+];
+
+const INITIAL_STATE: DestinationFormState = { errors: {} };
+
+export function DestinationForm({ tripId }: { tripId: string }) {
+  // state = ce que l'action a renvoyé ; pending = true pendant l'envoi
+  const [state, formAction, pending] = useActionState(
+    createDestinationAction.bind(null, tripId),
+    INITIAL_STATE,
+  );
+
+  return (
+    <form action={formAction} noValidate className="space-y-5 rounded-xl border bg-card p-4 shadow-xs sm:p-6">
+      {state.message && (
+        <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          {state.message}
+        </p>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {FIELDS.map((field) => {
+          const error = state.errors[field.name];
+          return (
+            <div key={field.name} className="space-y-1.5">
+              <Label htmlFor={field.name}>{field.label}</Label>
+              <Input
+                id={field.name}
+                name={field.name}
+                type={field.type}
+                placeholder={field.placeholder}
+                defaultValue={state.values?.[field.name]}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? `${field.name}-error` : undefined}
+              />
+              {error && (
+                <p id={`${field.name}-error`} className="text-sm text-destructive">
+                  {error}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex justify-end gap-2">
+        <Link
+          href={`/trips/${tripId}`}
+          className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted"
+        >
+          Annuler
+        </Link>
+        <Button type="submit" disabled={pending}>
+          {pending ? "Enregistrement…" : "Ajouter la destination"}
+        </Button>
+      </div>
+    </form>
+  );
+}
