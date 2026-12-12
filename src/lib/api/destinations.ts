@@ -3,6 +3,7 @@ import type { Destination, DestinationInput } from "@/types/destination";
 import type { Utilisateur } from "@/types/utilisateur";
 import { ApiError } from "./errors";
 import { gqlFetch } from "./graphql";
+import { notFound } from "next/navigation";
 
 //lecture(query)
 
@@ -26,7 +27,7 @@ const DESTINATION_DETAIL_QUERY = /* GraphQL */ `
   }
 `;
 
-/**la destination, ses activités et son voyage en une seule requête */
+/**la destination, ses activités et son voyage*/
 export async function getDestinationDetail(id: string) {
   const { moi, destination } = await gqlFetch<{
     moi: Pick<Utilisateur, "idUtilisateur">;
@@ -37,11 +38,24 @@ export async function getDestinationDetail(id: string) {
 
   return {
     destination,
-    //pour que seul le propriétaire du voyage modifie
+    
     isOwner: destination.Voyage.proprietaire?.idUtilisateur === moi.idUtilisateur,
   };
 }
+/**
+ * Pour les pages de modification, la destination doit exister, appartenir au voyage
+ * de l'URL, et l'utilisateur doit en être le propriétaire. Sinon page 404*/
+export async function getOwnedDestination(tripId: string, destinationId: string) {
+  if (!/^\d+$/.test(tripId) || !/^\d+$/.test(destinationId)) notFound();
 
+  const { destination, isOwner } = await getDestinationDetail(destinationId).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) notFound();
+    throw error;
+  });
+
+  if (destination.Voyage.idVoyage !== tripId || !isOwner) notFound();
+  return destination;
+}
 //modificaton(mutation)
 
 const CREATE_DESTINATION = /* GraphQL */ `

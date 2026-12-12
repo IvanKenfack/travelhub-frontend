@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Dumbbell, Landmark, Utensils, type LucideIcon } from "lucide-react";
 import { IconTile, type Tone } from "@/components/shared/icon-tile";
 import { formatMoney } from "@/lib/format";
@@ -10,7 +11,7 @@ const CATEGORIES: Record<Categorie, { label: string; icon: LucideIcon; tone: Ton
 };
 
 /** À placer dans une <ul className="divide-y"> */
-export function ActivityRow({ activity, when, place }: { activity: Activite; when: string; place?: string }) {
+export function ActivityRow({ activity, when, place, actions }: { activity: Activite; when: string; place?: string; actions?: ReactNode }) {
   const { label, icon, tone } = CATEGORIES[activity.categorie];
   const cost = activity.cout > 0 ? formatMoney(activity.cout) : "Gratuit";
 
@@ -22,6 +23,7 @@ export function ActivityRow({ activity, when, place }: { activity: Activite; whe
         <p className="line-clamp-2 text-xs break-words text-muted-foreground sm:text-sm">{[label, place, cost].filter(Boolean).join(" · ")}</p>
       </div>
       <span className="text-xs font-semibold whitespace-nowrap text-muted-foreground sm:text-sm">{when}</span>
+            {actions}
     </li>
   );
 }
