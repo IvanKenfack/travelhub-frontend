@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar, CalendarDays, Plus } from "lucide-react";
 import { ActivityRow } from "@/components/activities/activity-row";
 import { ActivityActions } from "@/components/destinations/activity-actions";
 import { CountryCard } from "@/components/destinations/country-card";
+import { DestinationActions } from "@/components/destinations/destination-actions";
 import { WeatherCard } from "@/components/destinations/weather-card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getDestinationDetail } from "@/lib/api/destinations";
@@ -28,7 +29,7 @@ export default async function DestinationPage({
     throw error; 
   });
 
-  
+  // /trips/1/destinations/7 
   if (destination.Voyage.idVoyage !== id) notFound();
 
   const activities = [...destination.Activite].sort((a, b) => a.date.localeCompare(b.date));
@@ -44,23 +45,33 @@ export default async function DestinationPage({
         {destination.Voyage.titre}
       </Link>
 
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-[32px]">
-          {destination.ville}, {destination.pays}
-        </h1>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <Calendar className="size-4" />
-            {formatDateRange(destination.dateArrivee, destination.dateDepart)}
-          </span>
-          <span className="flex items-center gap-2">
-            <CalendarDays className="size-4" />
-            {plural(activities.length, "activité")}
-          </span>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-2">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-[32px]">
+            {destination.ville}, {destination.pays}
+          </h1>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+            <span className="flex items-center gap-2">
+              <Calendar className="size-4" />
+              {formatDateRange(destination.dateArrivee, destination.dateDepart)}
+            </span>
+            <span className="flex items-center gap-2">
+              <CalendarDays className="size-4" />
+              {plural(activities.length, "activité")}
+            </span>
+          </div>
         </div>
+        {isOwner && (
+          <DestinationActions
+            tripId={id}
+            destinationId={destinationId}
+            ville={destination.ville}
+            activityCount={activities.length}
+          />
+        )}
       </header>
 
-      {/* Météo et pays chargés par le navigateur  côte à côte  */}
+      {/* Météo et pays chargés par le navigateur (CSR), côte à côte sur grand écran */}
       <div className="grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
         <WeatherCard destinationId={destination.idDestination} />
         <CountryCard destinationId={destination.idDestination} />

@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  createDestinationAction,
+  saveDestinationAction,
   type DestinationFormState,
 } from "@/app/(dashboard)/trips/[id]/destinations/actions";
 import type { DestinationFormValues } from "@/lib/validation/destination";
+import type { Destination } from "@/types/destination";
 
 const FIELDS: {
   name: keyof DestinationFormValues;
@@ -25,12 +26,11 @@ const FIELDS: {
 
 const INITIAL_STATE: DestinationFormState = { errors: {} };
 
-export function DestinationForm({ tripId }: { tripId: string }) {
-  // state = ce que l'action a renvoyé ; pending = true pendant l'envoi
-  const [state, formAction, pending] = useActionState(
-    createDestinationAction.bind(null, tripId),
-    INITIAL_STATE,
-  );
+
+export function DestinationForm({ tripId, destination }: { tripId: string; destination?: Destination }) {
+  const target = { tripId, destinationId: destination?.idDestination };
+  const [state, formAction, pending] = useActionState(saveDestinationAction.bind(null, target), INITIAL_STATE);
+  const isEdit = Boolean(destination);
 
   return (
     <form action={formAction} noValidate className="space-y-5 rounded-xl border bg-card p-4 shadow-xs sm:p-6">
@@ -51,7 +51,7 @@ export function DestinationForm({ tripId }: { tripId: string }) {
                 name={field.name}
                 type={field.type}
                 placeholder={field.placeholder}
-                defaultValue={state.values?.[field.name]}
+                defaultValue={state.values?.[field.name] ?? destination?.[field.name]}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? `${field.name}-error` : undefined}
               />
@@ -67,13 +67,13 @@ export function DestinationForm({ tripId }: { tripId: string }) {
 
       <div className="flex justify-end gap-2">
         <Link
-          href={`/trips/${tripId}`}
+          href={isEdit ? `/trips/${tripId}/destinations/${destination?.idDestination}` : `/trips/${tripId}`}
           className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted"
         >
           Annuler
         </Link>
         <Button type="submit" disabled={pending}>
-          {pending ? "Enregistrement…" : "Ajouter la destination"}
+          {pending ? "Enregistrement…" : isEdit ? "Enregistrer les modifications" : "Ajouter la destination"}
         </Button>
       </div>
     </form>

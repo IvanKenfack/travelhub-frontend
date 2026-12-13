@@ -20,7 +20,7 @@ export interface ActivityTarget {
 
 const destinationPath = (t: ActivityTarget) => `/trips/${t.tripId}/destinations/${t.destinationId}`;
 
-/** Les pages qui affichent des activités sont  recalculées */
+//recalcul
 function refreshPages(target: ActivityTarget) {
   revalidatePath(`/trips/${target.tripId}`); 
   revalidatePath(destinationPath(target));

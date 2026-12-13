@@ -1,23 +1,29 @@
 "use server";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createDestination } from "@/lib/api/destinations";
+import { createDestination, deleteDestination, updateDestination } from "@/lib/api/destinations";
 import { ApiError } from "@/lib/api/errors";
 import { validateDestination } from "@/lib/validation/destination";
 
-/** pour afficher les erreurs */
 export interface DestinationFormState {
-  errors: Record<string, string>; // une erreur par champ
-  message?: string;               // une erreur générale (serveur, permission…)
-  values?: Record<string, string>; // pour reremplir le formulaire après une erreur
+  errors: Record<string, string>;
+  message?: string;
+  values?: Record<string, string>;
 }
 
-export async function createDestinationAction(
-  tripId: string,
+
+export interface DestinationTarget {
+  tripId: string;
+  destinationId?: string;
+}
+
+/** Créer / modifier une destination */
+export async function saveDestinationAction(
+  target: DestinationTarget,
   _previous: DestinationFormState,
   formData: FormData,
 ): Promise<DestinationFormState> {
-  // Lire les champs du formulaire 
   const values = {
     ville: String(formData.get("ville") ?? ""),
     pays: String(formData.get("pays") ?? ""),
@@ -25,21 +31,33 @@ export async function createDestinationAction(
     dateDepart: String(formData.get("dateDepart") ?? ""),
   };
 
-  //Valider
   const { data, errors } = validateDestination(values);
   if (!data) return { errors, values };
 
-  //send
-  let destinationId: string;
+  let destinationId = target.destinationId;
   try {
-    const created = await createDestination(tripId, data);
-    destinationId = created.idDestination;
+    if (destinationId) {
+      await updateDestination(destinationId, data); // mutation modifierDestination
+    } else {
+      destinationId = (await createDestination(target.tripId, data)).idDestination; // creerDestination
+    }
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     return { errors: error.fieldErrors, message: error.message, values };
   }
 
-  //pour raffraichir la page
-  revalidatePath(`/trips/${tripId}`);
-  redirect(`/trips/${tripId}/destinations/${destinationId}`);
+  revalidatePath(`/trips/${target.tripId}`, "layout"); // le voyage et toutes ses sous-pages
+  redirect(`/trips/${target.tripId}/destinations/${destinationId}`);
+}
+
+/** Supprimer une destination , puis revenir au voyage */
+export async function deleteDestinationAction(target: Required<DestinationTarget>): Promise<{ error?: string }> {
+  try {
+    await deleteDestination(target.destinationId);
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return { error: error.message };
+  }
+  revalidatePath(`/trips/${target.tripId}`, "layout");
+  redirect(`/trips/${target.tripId}`); 
 }
