@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, MapPin, Users } from "lucide-react";
+import { ArrowLeft, Calendar, MapPin, Plus, Users } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { DestinationCard } from "@/components/trips/destination-card";
 import { StatusBadge } from "@/components/trips/status-badge";
@@ -60,9 +60,20 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
 
       <div className="grid items-start gap-5 xl:grid-cols-[1.75fr_1fr]">
         <section aria-labelledby="destinations" className="min-w-0 space-y-4">
-          <div>
-            <h2 id="destinations" className="text-[17px] font-semibold">Destinations du voyage</h2>
-            <p className="text-sm text-muted-foreground">Les étapes dans l’ordre d’arrivée, avec leurs activités</p>
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="destinations" className="text-[17px] font-semibold">Destinations du voyage</h2>
+              <p className="text-sm text-muted-foreground">Les étapes dans l’ordre d’arrivée, avec leurs activités</p>
+            </div>
+            {isOwner && (
+              <Link
+                href={`/trips/${trip.idVoyage}/destinations/new`}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                <Plus className="size-4" />
+                Ajouter une destination
+              </Link>
+            )}
           </div>
           {destinations.length === 0 ? (
             <EmptyState icon={MapPin} title="Aucune destination" description="Ce voyage n’a pas encore de destination." />
