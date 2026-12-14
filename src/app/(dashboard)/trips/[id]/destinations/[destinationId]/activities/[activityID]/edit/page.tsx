@@ -10,9 +10,9 @@ export const metadata: Metadata = { title: "Modifier l’activité · TravelHub"
 export default async function EditActivityPage({
   params,
 }: {
-  params: Promise<{ id: string; destinationId: string; activityId: string }>;
+    params: Promise<{ id: string; destinationId: string; activityID: string }>;
 }) {
-  const { id, destinationId, activityId } = await params;
+    const { id, destinationId, activityID: activityId } = await params; 
   const destination = await getOwnedDestination(id, destinationId);
 
   
