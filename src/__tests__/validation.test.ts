@@ -68,4 +68,17 @@ describe("Validation du formulaire d'activité", () => {
     const { errors } = validateActivity({ ...valide, categorie: "karaoke" });
     expect(errors.categorie).toBe("Choisissez une catégorie.");
   });
+
+  it("refuse une date hors du séjour de la destination", () => {
+    const sejour = { dateArrivee: "2027-04-02", dateDepart: "2027-04-07" };
+    const { data, errors } = validateActivity({ ...valide, date: "2027-04-08" }, sejour);
+    expect(data).toBeNull();
+    expect(errors.date).toMatch(/^Choisissez une date entre le/);
+  });
+
+  it("accepte une date aux bornes du séjour", () => {
+    const sejour = { dateArrivee: "2027-04-02", dateDepart: "2027-04-07" };
+    expect(validateActivity({ ...valide, date: "2027-04-02" }, sejour).data).not.toBeNull();
+    expect(validateActivity({ ...valide, date: "2027-04-07" }, sejour).data).not.toBeNull();
+  });
 });

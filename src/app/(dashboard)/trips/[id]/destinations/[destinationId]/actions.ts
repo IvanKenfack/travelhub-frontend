@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createActivity, deleteActivity, updateActivity } from "@/lib/api/activities";
+import { getDestinationDetail } from "@/lib/api/destinations";
 import { ApiError } from "@/lib/api/errors";
 import { validateActivity } from "@/lib/validation/activity";
 
@@ -40,10 +41,12 @@ export async function saveActivityAction(
     categorie: String(formData.get("categorie") ?? ""),
   };
 
-  const { data, errors } = validateActivity(values);
-  if (!data) return { errors, values };
-
   try {
+    // Dates du séjour relues côté serveur : celles du navigateur ne sont pas fiables
+    const { destination } = await getDestinationDetail(target.destinationId);
+    const { data, errors } = validateActivity(values, destination);
+    if (!data) return { errors, values };
+
     if (target.activityId) {
       await updateActivity(target.activityId, data); // mutation modifierActivite
     } else {

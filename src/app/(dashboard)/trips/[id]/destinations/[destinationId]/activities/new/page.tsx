@@ -27,7 +27,7 @@ export default async function NewActivityPage({
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle activité</h1>
         <p className="text-sm text-muted-foreground">À {destination.ville}, {destination.pays}.</p>
       </div>
-      <ActivityForm target={{ tripId: id, destinationId }} />
+      <ActivityForm target={{ tripId: id, destinationId }} stay={{ dateArrivee: destination.dateArrivee, dateDepart: destination.dateDepart }} />
     </div>
   );
 }

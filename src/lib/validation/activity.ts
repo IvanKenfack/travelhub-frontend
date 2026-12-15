@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { formatShortDay } from "@/lib/format";
 
 export const CATEGORIES = ["gastronomie", "sport", "tourisme"] as const;
 
@@ -15,9 +16,24 @@ export const activitySchema = z.object({
 
 export type ActivityFormValues = z.infer<typeof activitySchema>;
 
+/** Séjour de la destination : la date de l'activité doit rester dans cet intervalle */
+export interface StayPeriod {
+  dateArrivee: string;
+  dateDepart: string;
+}
+
+/** Schéma complété par le séjour (dates « AAAA-MM-JJ » : la comparaison de textes suffit) */
+function schemaFor(stay?: StayPeriod) {
+  if (!stay) return activitySchema;
+  return activitySchema.refine((a) => !a.date || (a.date >= stay.dateArrivee && a.date <= stay.dateDepart), {
+    message: `Choisissez une date entre le ${formatShortDay(stay.dateArrivee)} et le ${formatShortDay(stay.dateDepart)}.`,
+    path: ["date"],
+  });
+}
+
 /** soit les données propres, soit un message d'erreur par champ */
-export function validateActivity(input: unknown) {
-  const result = activitySchema.safeParse(input);
+export function validateActivity(input: unknown, stay?: StayPeriod) {
+  const result = schemaFor(stay).safeParse(input);
   if (result.success) return { data: result.data, errors: {} as Record<string, string> };
 
   const errors: Record<string, string> = {};

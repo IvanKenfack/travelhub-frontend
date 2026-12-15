@@ -32,7 +32,7 @@ export default async function EditActivityPage({
         <h1 className="text-2xl font-bold tracking-tight">Modifier l’activité</h1>
         <p className="text-sm text-muted-foreground">{activity.nom}</p>
       </div>
-      <ActivityForm target={{ tripId: id, destinationId, activityId }} activity={activity} />
+      <ActivityForm target={{ tripId: id, destinationId, activityId }} stay={{ dateArrivee: destination.dateArrivee, dateDepart: destination.dateDepart }} activity={activity} />
     </div>
   );
 }

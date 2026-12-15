@@ -11,7 +11,8 @@ import {
   type ActivityFormState,
   type ActivityTarget,
 } from "@/app/(dashboard)/trips/[id]/destinations/[destinationId]/actions";
-import { CATEGORIES } from "@/lib/validation/activity";
+import { formatDateRange } from "@/lib/format";
+import { CATEGORIES, type StayPeriod } from "@/lib/validation/activity";
 import type { Activite, Categorie } from "@/types/activite";
 
 const CATEGORY_LABELS: Record<Categorie, string> = {
@@ -23,7 +24,15 @@ const CATEGORY_LABELS: Record<Categorie, string> = {
 const INITIAL_STATE: ActivityFormState = { errors: {} };
 
 /** Création ou modification avec activity */
-export function ActivityForm({ target, activity }: { target: ActivityTarget; activity?: Activite }) {
+export function ActivityForm({
+  target,
+  stay,
+  activity,
+}: {
+  target: ActivityTarget;
+  stay: StayPeriod;
+  activity?: Activite;
+}) {
   const [state, formAction, pending] = useActionState(saveActivityAction.bind(null, target), INITIAL_STATE);
 
   
@@ -49,13 +58,24 @@ export function ActivityForm({ target, activity }: { target: ActivityTarget; act
         </p>
       )}
 
+      <p className="text-sm text-muted-foreground">
+        La date doit être comprise dans le séjour : {formatDateRange(stay.dateArrivee, stay.dateDepart)}.
+      </p>
+
       <Field name="nom" label="Nom de l’activité" error={state.errors.nom}>
         <Input {...field("nom")} defaultValue={value("nom")} placeholder="Cérémonie du thé" />
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Field name="date" label="Date" error={state.errors.date}>
-          <Input {...field("date")} type="date" defaultValue={value("date")} />
+          {/* Hors de ces bornes, les jours sont grisés dans le calendrier du navigateur */}
+          <Input
+            {...field("date")}
+            type="date"
+            min={stay.dateArrivee}
+            max={stay.dateDepart}
+            defaultValue={value("date")}
+          />
         </Field>
 
         <Field name="cout" label="Coût ($)" error={state.errors.cout}>
