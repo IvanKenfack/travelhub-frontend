@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import {
   deleteActivityAction,
   type ActivityTarget,
-} from "@/app/(dashboard)/trips/[id]/destinations/[destinationId]/actions";
+} from "@/app/(dashboard)/voyages/[id]/destinations/[destinationId]/actions";
 
 export function ActivityActions({ target, nom }: { target: Required<ActivityTarget>; nom: string }) {
   const [pending, startTransition] = useTransition();
@@ -26,7 +26,7 @@ export function ActivityActions({ target, nom }: { target: Required<ActivityTarg
   return (
     <div className="flex shrink-0 gap-1">
       <Link
-        href={`/trips/${target.tripId}/destinations/${target.destinationId}/activities/${target.activityId}/edit`}
+        href={`/voyages/${target.tripId}/destinations/${target.destinationId}/activites/${target.activityId}/modifier`}
         aria-label={`Modifier ${nom}`}
         className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
       >

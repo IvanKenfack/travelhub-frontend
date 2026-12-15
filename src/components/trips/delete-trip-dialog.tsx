@@ -4,7 +4,7 @@ import { useState, useTransition, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { deleteTripAction } from "@/app/(dashboard)/trips/actions";
+import { deleteTripAction } from "@/app/(dashboard)/voyages/actions";
 import { IconTile } from "@/components/shared/icon-tile";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";

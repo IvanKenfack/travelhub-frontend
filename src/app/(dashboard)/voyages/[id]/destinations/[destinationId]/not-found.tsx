@@ -10,7 +10,7 @@ export default function DestinationNotFound() {
       description="Cette destination n’existe pas, a été supprimée, ou vous n’y avez pas accès."
       action={
         <Link
-          href="/trips"
+          href="/voyages"
           className="mt-2 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >
           Retour à mes voyages

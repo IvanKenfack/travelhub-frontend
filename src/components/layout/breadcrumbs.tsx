@@ -13,14 +13,14 @@ interface Crumb {
 
 function getCrumbs(pathname: string): Crumb[] {
   const [section, id, sub] = pathname.split("/").filter(Boolean);
-  const crumbs: Crumb[] = [{ label: "Tableau de bord", href: "/dashboard" }];
-  if (section === "profile") crumbs.push({ label: "Mon profil", href: "/profile" });
-  if (section !== "trips") return crumbs;
+  const crumbs: Crumb[] = [{ label: "Tableau de bord", href: "/tableau-de-bord" }];
+  if (section === "profil") crumbs.push({ label: "Mon profil", href: "/profil" });
+  if (section !== "voyages") return crumbs;
 
-  crumbs.push({ label: "Mes voyages", href: "/trips" });
-  if (id === "new") crumbs.push({ label: "Nouveau voyage", href: "/trips/new" });
-  else if (id) crumbs.push({ label: "Voyage", href: `/trips/${id}` });
-  if (sub === "edit") crumbs.push({ label: "Modifier", href: pathname });
+  crumbs.push({ label: "Mes voyages", href: "/voyages" });
+  if (id === "nouveau") crumbs.push({ label: "Nouveau voyage", href: "/voyages/nouveau" });
+  else if (id) crumbs.push({ label: "Voyage", href: `/voyages/${id}` });
+  if (sub === "modifier") crumbs.push({ label: "Modifier", href: pathname });
   if (sub === "destinations") crumbs.push({ label: "Destination", href: pathname });
   return crumbs;
 }

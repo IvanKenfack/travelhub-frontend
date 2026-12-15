@@ -41,7 +41,7 @@ export async function requestDjango(path: string, { method = "GET", body }: Requ
   }
 
   // Hors du try/catch : redirect() fonctionne en lançant une exception
-  if (response.status === 401) redirect("/session-expired");
+  if (response.status === 401) redirect("/session-expiree");
 
   let data: unknown;
   try {

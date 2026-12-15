@@ -21,12 +21,12 @@ export function Topbar() {
         <Breadcrumbs />
       </div>
 
-      <Form action="/trips" role="search" className="relative ml-auto hidden w-80 min-w-0 md:block">
+      <Form action="/voyages" role="search" className="relative ml-auto hidden w-80 min-w-0 md:block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input type="search" name="q" aria-label="Rechercher un voyage" placeholder="Rechercher un voyage…" className="h-[38px] bg-card pl-9" />
       </Form>
 
-      <Link href="/trips/new" className={cn(buttonVariants(), "hidden h-[38px] px-4 lg:inline-flex")}>
+      <Link href="/voyages/nouveau" className={cn(buttonVariants(), "hidden h-[38px] px-4 lg:inline-flex")}>
         <Plus />
         Nouveau voyage
       </Link>

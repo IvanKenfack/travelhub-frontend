@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import {
   saveDestinationAction,
   type DestinationFormState,
-} from "@/app/(dashboard)/trips/[id]/destinations/actions";
+} from "@/app/(dashboard)/voyages/[id]/destinations/actions";
 import { formatDateRange } from "@/lib/format";
 import type { DestinationFormValues, TripPeriod } from "@/lib/validation/destination";
 import type { Destination } from "@/types/destination";
@@ -92,7 +92,7 @@ export function DestinationForm({
 
       <div className="flex justify-end gap-2">
         <Link
-          href={isEdit ? `/trips/${tripId}/destinations/${destination?.idDestination}` : `/trips/${tripId}`}
+          href={isEdit ? `/voyages/${tripId}/destinations/${destination?.idDestination}` : `/voyages/${tripId}`}
           className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted"
         >
           Annuler

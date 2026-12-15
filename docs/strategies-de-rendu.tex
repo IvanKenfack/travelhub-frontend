@@ -37,33 +37,33 @@ tableau~\ref{tab:rendu} :
 \bottomrule
 \endlastfoot
 
-Connexion\newline \texttt{/login}
+Connexion\newline \texttt{/connexion}
   & Serveur ; formulaire client (\texttt{LoginForm})
   & Hybride (SSR + CSR)
   & Le serveur lit l'URL pour afficher le message de session expirée. Le formulaire
     réagit à la saisie, et une Server Action enregistre les jetons dans des cookies
     \texttt{httpOnly}.\\
 \addlinespace
-Inscription\newline \texttt{/register}
+Inscription\newline \texttt{/inscription}
   & Serveur ; formulaire client (\texttt{RegisterForm})
   & Hybride (statique + CSR)
   & La page est identique pour tous : elle est générée pendant le build. La
     validation se fait dans le navigateur, puis sur le serveur.\\
 \addlinespace
-Tableau de bord\newline \texttt{/dashboard}
+Tableau de bord\newline \texttt{/tableau-de-bord}
   & Serveur
   & SSR
   & Les données sont personnelles et doivent être à jour. Une seule requête GraphQL
     suffit, et le jeton reste sur le serveur. La page n'a besoin d'aucune interaction
     autre que des liens.\\
 \addlinespace
-Liste des voyages\newline \texttt{/trips}
+Liste des voyages\newline \texttt{/voyages}
   & Serveur ; filtres client (\texttt{TripsExplorer})
   & Hybride (SSR + CSR)
   & Le serveur charge les voyages (REST). La recherche, les filtres et le tri se font
     ensuite dans le navigateur, sans nouvel appel à l'API.\\
 \addlinespace
-Détail d'un voyage\newline \texttt{/trips/[id]}
+Détail d'un voyage\newline \texttt{/voyages/[id]}
   & Serveur ; galerie et suppression client (\texttt{TripGallery},
     \texttt{TripActions})
   & Hybride (SSR + CSR), avec revalidation
@@ -71,19 +71,19 @@ Détail d'un voyage\newline \texttt{/trips/[id]}
     galerie et la confirmation de suppression sont interactives. La page est
     revalidée après chaque modification.\\
 \addlinespace
-Nouveau voyage\newline \texttt{/trips/new}
+Nouveau voyage\newline \texttt{/voyages/nouveau}
   & Serveur ; formulaire client (\texttt{TripForm})
   & Hybride (SSR + CSR)
   & Les erreurs s'affichent sous les champs sans recharger la page. Le SSR vient de la
     mise en page commune, qui affiche les données de l'utilisateur.\\
 \addlinespace
-Modifier un voyage\newline \texttt{/trips/[id]/edit}
+Modifier un voyage\newline \texttt{/voyages/[id]/modifier}
   & Serveur ; formulaire client (\texttt{TripForm})
   & Hybride (SSR + CSR)
   & Le serveur charge le voyage (REST) : le formulaire s'affiche déjà rempli.\\
 % TODO : ajouter cette ligne quand la page sera terminée (c'est encore un gabarit)
 % \addlinespace
-% Détail d'une destination\newline \texttt{/trips/[id]/destinations/[destinationId]}
+% Détail d'une destination\newline \texttt{/voyages/[id]/destinations/[destinationId]}
 %   & ... & ... & ...\\
 \end{longtable}
 }

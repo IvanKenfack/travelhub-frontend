@@ -2,13 +2,13 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { deleteActivityAction } from "@/app/(dashboard)/trips/[id]/destinations/[destinationId]/actions";
+import { deleteActivityAction } from "@/app/(dashboard)/voyages/[id]/destinations/[destinationId]/actions";
 import { ActivityRow } from "@/components/activities/activity-row";
 import { ActivityActions } from "@/components/destinations/activity-actions";
 import type { Activite } from "@/types/activite";
 
 
-vi.mock("@/app/(dashboard)/trips/[id]/destinations/[destinationId]/actions", () => ({
+vi.mock("@/app/(dashboard)/voyages/[id]/destinations/[destinationId]/actions", () => ({
   deleteActivityAction: vi.fn(),
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));

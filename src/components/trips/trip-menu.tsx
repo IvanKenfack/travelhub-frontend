@@ -20,7 +20,7 @@ export function TripMenu({ tripId, titre }: { tripId: number; titre: string }) {
           <Ellipsis className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuItem className="py-1.5" render={<Link href={`/trips/${tripId}/edit`} />}>
+          <DropdownMenuItem className="py-1.5" render={<Link href={`/voyages/${tripId}/modifier`} />}>
             <Pencil />
             Modifier
           </DropdownMenuItem>

@@ -82,5 +82,5 @@ export async function registerAction(_prev: RegisterState, formData: FormData): 
     // Le compte existe : l'utilisateur pourra se connecter manuellement
   }
 
-  redirect(loggedIn ? "/dashboard" : "/login");
+  redirect(loggedIn ? "/tableau-de-bord" : "/connexion");
 }

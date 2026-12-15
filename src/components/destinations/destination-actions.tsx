@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import Link from "next/link";
 import { Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { deleteDestinationAction } from "@/app/(dashboard)/trips/[id]/destinations/actions";
+import { deleteDestinationAction } from "@/app/(dashboard)/voyages/[id]/destinations/actions";
 
 export function DestinationActions({
   tripId,
@@ -33,7 +33,7 @@ export function DestinationActions({
   return (
     <div className="flex shrink-0 gap-2">
       <Link
-        href={`/trips/${tripId}/destinations/${destinationId}/edit`}
+        href={`/voyages/${tripId}/destinations/${destinationId}/modifier`}
         className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium hover:bg-muted"
       >
         <Pencil className="size-4" />

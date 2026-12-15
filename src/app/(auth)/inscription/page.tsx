@@ -19,7 +19,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm text-slate-500">
           Déjà inscrit ?{" "}
-          <Link href="/login" className="font-semibold text-teal-700 hover:underline">
+          <Link href="/connexion" className="font-semibold text-teal-700 hover:underline">
             Se connecter
           </Link>
         </p>

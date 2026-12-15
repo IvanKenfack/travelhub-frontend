@@ -49,8 +49,8 @@ export async function saveDestinationAction(
     return { errors: error.fieldErrors, message: error.message, values };
   }
 
-  revalidatePath(`/trips/${target.tripId}`, "layout"); // le voyage et toutes ses sous-pages
-  redirect(`/trips/${target.tripId}/destinations/${destinationId}`);
+  revalidatePath(`/voyages/${target.tripId}`, "layout"); // le voyage et toutes ses sous-pages
+  redirect(`/voyages/${target.tripId}/destinations/${destinationId}`);
 }
 
 /** Supprimer une destination , puis revenir au voyage */
@@ -61,6 +61,6 @@ export async function deleteDestinationAction(target: Required<DestinationTarget
     if (!(error instanceof ApiError)) throw error;
     return { error: error.message };
   }
-  revalidatePath(`/trips/${target.tripId}`, "layout");
-  redirect(`/trips/${target.tripId}`); 
+  revalidatePath(`/voyages/${target.tripId}`, "layout");
+  redirect(`/voyages/${target.tripId}`); 
 }

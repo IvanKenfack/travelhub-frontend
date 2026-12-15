@@ -40,5 +40,5 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const tokens = (await response.json()) as TokenPair;
   await setSession(tokens.access, tokens.refresh, data.remember);
 
-  redirect(safePath(formData.get("next")) ?? "/dashboard");
+  redirect(safePath(formData.get("next")) ?? "/tableau-de-bord");
 }

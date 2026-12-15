@@ -24,11 +24,11 @@ export function Sidebar() {
 
       <nav aria-label="Navigation principale" className="flex flex-col gap-1">
         <p className={labelClass}>Principal</p>
-        <NavLink href="/dashboard" className={itemClass} activeClassName={activeClass}>
+        <NavLink href="/tableau-de-bord" className={itemClass} activeClassName={activeClass}>
           <House className="size-5" />
           Tableau de bord
         </NavLink>
-        <NavLink href="/trips" className={itemClass} activeClassName={activeClass}>
+        <NavLink href="/voyages" className={itemClass} activeClassName={activeClass}>
           <Plane className="size-5" />
           Mes voyages
           <Suspense>
@@ -78,7 +78,7 @@ async function SidebarFooter() {
     <>
       {current && (
         <Link
-          href={`/trips/${current.idVoyage}`}
+          href={`/voyages/${current.idVoyage}`}
           className="block rounded-xl border border-white/10 bg-[linear-gradient(160deg,rgba(20,184,166,.18),rgba(242,107,58,.12))] p-4 text-sm text-slate-200"
         >
           <span className="block text-[15px] font-semibold text-white">Voyage en cours</span>
@@ -92,7 +92,7 @@ async function SidebarFooter() {
         </Link>
       )}
       <Link
-        href="/profile"
+        href="/profil"
         title="Modifier mon profil"
         className="flex items-center gap-3 rounded-xl bg-white/5 p-3 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sidebar-ring"
       >

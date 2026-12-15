@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, CircleAlert, Loader2, Mail, User } from "lucide-react";
 import { toast } from "sonner";
-import { updateProfileAction, type ProfileFormState } from "@/app/(dashboard)/profile/actions";
+import { updateProfileAction, type ProfileFormState } from "@/app/(dashboard)/profil/actions";
 import { PasswordField } from "@/components/forms/password-field";
 import { TextField } from "@/components/forms/text-field";
 import { UserAvatar } from "@/components/layout/user-avatar";
@@ -88,7 +88,7 @@ export function ProfileForm({ user }: { user: Utilisateur }) {
           </div>
         </CardContent>
         <CardFooter className="justify-end gap-2.5">
-          <Link href="/dashboard" className={cn(buttonVariants({ variant: "outline" }), "h-[38px] bg-card px-4")}>
+          <Link href="/tableau-de-bord" className={cn(buttonVariants({ variant: "outline" }), "h-[38px] bg-card px-4")}>
             Annuler
           </Link>
           <Button type="submit" disabled={pending} className="h-[38px] px-4">

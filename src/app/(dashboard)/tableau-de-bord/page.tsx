@@ -51,7 +51,7 @@ export default async function DashboardPage() {
           title="Aucun voyage pour l’instant"
           description="Créez votre premier voyage pour planifier vos destinations et vos activités."
           action={
-            <Link href="/trips/new" className={cn(buttonVariants(), "mt-2 h-[38px] px-4")}>
+            <Link href="/voyages/nouveau" className={cn(buttonVariants(), "mt-2 h-[38px] px-4")}>
               <Plus />
               Créer un voyage
             </Link>

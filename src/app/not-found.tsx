@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Page introuvable · TravelHub" };
 
-// Adresses inconnues. Un voyage introuvable a sa propre page : trips/[id]/not-found.tsx
+// Adresses inconnues. Un voyage introuvable a sa propre page : voyages/[id]/not-found.tsx
 export default function NotFound() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-background bg-[radial-gradient(circle_at_50%_30%,var(--primary-soft),transparent_60%)] px-6 py-12 text-center">
@@ -23,11 +23,11 @@ export default function NotFound() {
         La page que vous cherchez n’existe pas ou a été déplacée. Peut-être est-il temps de planifier un nouveau voyage ?
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-        <Link href="/dashboard" className={cn(buttonVariants(), "h-11 px-5")}>
+        <Link href="/tableau-de-bord" className={cn(buttonVariants(), "h-11 px-5")}>
           <House />
           Tableau de bord
         </Link>
-        <Link href="/trips" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-card px-5")}>
+        <Link href="/voyages" className={cn(buttonVariants({ variant: "outline" }), "h-11 bg-card px-5")}>
           Mes voyages
         </Link>
       </div>

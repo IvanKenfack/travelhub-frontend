@@ -10,7 +10,7 @@ import {
   saveActivityAction,
   type ActivityFormState,
   type ActivityTarget,
-} from "@/app/(dashboard)/trips/[id]/destinations/[destinationId]/actions";
+} from "@/app/(dashboard)/voyages/[id]/destinations/[destinationId]/actions";
 import { formatDateRange } from "@/lib/format";
 import { CATEGORIES, type StayPeriod } from "@/lib/validation/activity";
 import type { Activite, Categorie } from "@/types/activite";
@@ -102,7 +102,7 @@ export function ActivityForm({
 
       <div className="flex justify-end gap-2">
         <Link
-          href={`/trips/${target.tripId}/destinations/${target.destinationId}`}
+          href={`/voyages/${target.tripId}/destinations/${target.destinationId}`}
           className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted"
         >
           Annuler

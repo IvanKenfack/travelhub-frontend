@@ -5,5 +5,5 @@ import { clearSession } from "./session";
 
 export async function logoutAction() {
   await clearSession();
-  redirect("/login");
+  redirect("/connexion");
 }

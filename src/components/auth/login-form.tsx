@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { loginAction } from "@/app/(auth)/login/actions";
+import { loginAction } from "@/app/(auth)/connexion/actions";
 import { validateLogin, type LoginFieldErrors } from "@/lib/validation/auth";
 import type { LoginState } from "@/types/authentification";
 

@@ -12,7 +12,7 @@ export function DestinationCard({ tripId, destination, step }: { tripId: string;
   return (
     <li className="rounded-xl border bg-card shadow-xs">
       <Link
-        href={`/trips/${tripId}/destinations/${destination.idDestination}`}
+        href={`/voyages/${tripId}/destinations/${destination.idDestination}`}
         className="flex items-center gap-3 rounded-xl p-3.5 outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 sm:gap-4"
       >
         <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-white">{step}</span>

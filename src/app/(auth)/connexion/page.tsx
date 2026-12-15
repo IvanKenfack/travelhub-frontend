@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "Connexion · TravelHub" };
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; expired?: string }>;
+  searchParams: Promise<{ suivant?: string; expiree?: string }>;
 }) {
-  const { next, expired } = await searchParams;
-  const nextPath = safePath(next);
+  const { suivant, expiree } = await searchParams;
+  const nextPath = safePath(suivant);
 
   return (
     <AuthShell hero={<LoginHero />}>
@@ -24,7 +24,7 @@ export default async function LoginPage({
           <p className="text-slate-500">Connectez-vous à votre compte TravelHub.</p>
         </div>
 
-        {expired === "1" && (
+        {expiree === "1" && (
           <div role="status" className="flex gap-3 rounded-lg border border-warning-border bg-warning-soft px-4 py-3 text-sm text-warning">
             <Clock className="mt-0.5 size-4 shrink-0" />
             <div>
@@ -51,7 +51,7 @@ export default async function LoginPage({
 
         <p className="text-center text-sm text-slate-500">
           Pas encore de compte ?{" "}
-          <Link href="/register" className="font-semibold text-teal-700 hover:underline">
+          <Link href="/inscription" className="font-semibold text-teal-700 hover:underline">
             Créer un compte
           </Link>
         </p>

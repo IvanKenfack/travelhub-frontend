@@ -10,7 +10,7 @@ export default function TripNotFound() {
       icon={MapPinOff}
       title="Voyage introuvable"
       description="Ce voyage n’existe pas, a été supprimé, ou ne vous est pas accessible."
-      action={<Link href="/trips" className={cn(buttonVariants(), "mt-2 h-[38px] px-4")}>Voir mes voyages</Link>}
+      action={<Link href="/voyages" className={cn(buttonVariants(), "mt-2 h-[38px] px-4")}>Voir mes voyages</Link>}
     />
   );
 }

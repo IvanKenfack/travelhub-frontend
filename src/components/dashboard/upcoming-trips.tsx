@@ -26,7 +26,7 @@ export function UpcomingTrips({ trips, covers, today }: {
         <CardTitle className="text-lg font-semibold sm:text-xl">Prochains voyages</CardTitle>
         <CardDescription className="sm:text-[15px]">Vos voyages planifiés, du plus proche au plus lointain</CardDescription>
         <CardAction>
-          <Link href="/trips" className={buttonVariants({ variant: "outline", className: "bg-card sm:h-9 sm:px-3.5 sm:text-[15px]" })}>Tout voir</Link>
+          <Link href="/voyages" className={buttonVariants({ variant: "outline", className: "bg-card sm:h-9 sm:px-3.5 sm:text-[15px]" })}>Tout voir</Link>
         </CardAction>
       </CardHeader>
       <CardContent className="px-2.5 sm:px-3.5">
@@ -37,7 +37,7 @@ export function UpcomingTrips({ trips, covers, today }: {
             {trips.slice(0, MAX_TRIPS).map((trip) => (
               <li key={trip.idVoyage}>
                 <Link
-                  href={`/trips/${trip.idVoyage}`}
+                  href={`/voyages/${trip.idVoyage}`}
                   className="flex items-center gap-3 rounded-lg p-2.5 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <TripCover tripId={trip.idVoyage} image={covers[trip.idVoyage]} sizes="64px" className="size-14 shrink-0 sm:size-16 rounded-xl" />

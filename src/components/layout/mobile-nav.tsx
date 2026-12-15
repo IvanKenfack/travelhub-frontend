@@ -10,18 +10,18 @@ export function MobileNav() {
       aria-label="Navigation principale"
       className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <NavLink href="/dashboard" className={itemClass} activeClassName="text-primary">
+      <NavLink href="/tableau-de-bord" className={itemClass} activeClassName="text-primary">
         <House className="size-5" />
         Accueil
       </NavLink>
       <Link
-        href="/trips/new"
+        href="/voyages/nouveau"
         aria-label="Nouveau voyage"
         className="-mt-5 grid size-[46px] place-items-center justify-self-center rounded-[14px] bg-primary text-primary-foreground shadow-[0_10px_20px_-8px_rgba(14,124,123,.8)]"
       >
         <Plus className="size-5" />
       </Link>
-      <NavLink href="/trips" className={itemClass} activeClassName="text-primary">
+      <NavLink href="/voyages" className={itemClass} activeClassName="text-primary">
         <Plane className="size-5" />
         Voyages
       </NavLink>

@@ -9,8 +9,8 @@ Déployé sur Vercel : https://travelhub-frontend-eight.vercel.app
 - Inscription, connexion et déconnexion (jetons JWT dans des cookies `httpOnly`, rafraîchis automatiquement par `src/proxy.ts`)
 - Tableau de bord : voyage en cours, voyages à venir, activités, actions rapides
 - Voyages : liste, création, modification, suppression, photos (stockées dans Supabase Storage)
-- Destinations : ajout, modification, suppression, météo et informations sur le pays
-- Activités : ajout, modification, suppression
+- Destinations : ajout, modification, suppression, météo et informations sur le pays. Les dates sont limitées à la durée du voyage (jours grisés dans le calendrier, vérification sur le serveur)
+- Activités : ajout, modification, suppression. La date est limitée au séjour de la destination
 - Profil utilisateur
 - États de chargement, pages d'erreur et pages introuvables
 
@@ -55,15 +55,37 @@ npm run lint    # ESLint
 npm test        # tests Vitest
 ```
 
+## Routes
+
+Toutes les adresses sont en français. Les pages sous `/tableau-de-bord`, `/voyages` et `/profil` exigent une session : sinon, `src/proxy.ts` redirige vers `/connexion?suivant=<page demandée>`.
+
+| Route | Page |
+| --- | --- |
+| `/connexion` | Connexion (`?expiree=1` affiche le message de session expirée) |
+| `/inscription` | Inscription |
+| `/tableau-de-bord` | Tableau de bord |
+| `/profil` | Profil de l'utilisateur |
+| `/voyages` | Liste des voyages (`?q=` pour rechercher) |
+| `/voyages/nouveau` | Nouveau voyage |
+| `/voyages/[id]` | Détail d'un voyage |
+| `/voyages/[id]/modifier` | Modifier un voyage |
+| `/voyages/[id]/destinations/nouvelle` | Nouvelle destination |
+| `/voyages/[id]/destinations/[destinationId]` | Détail d'une destination |
+| `/voyages/[id]/destinations/[destinationId]/modifier` | Modifier une destination |
+| `/voyages/[id]/destinations/[destinationId]/activites/nouvelle` | Nouvelle activité |
+| `/voyages/[id]/destinations/[destinationId]/activites/[activityID]/modifier` | Modifier une activité |
+| `/session-expiree` | Supprime les cookies de session puis redirige vers `/connexion` |
+| `/api/destinations/[id]/meteo` et `/pays` | Relaie la météo et les informations du pays depuis l'API Django |
+
 ## Structure
 
 ```
 src/
 ├── app/
-│   ├── (auth)/            # connexion et inscription
-│   ├── (dashboard)/       # pages protégées : tableau de bord, voyages, destinations, activités, profil
+│   ├── (auth)/            # connexion/ et inscription/
+│   ├── (dashboard)/       # pages protégées : tableau-de-bord/, voyages/, profil/
 │   ├── api/destinations/  # route qui relaie la météo et les infos pays de l'API
-│   └── session-expired/   # nettoie les cookies quand la session est terminée
+│   └── session-expiree/   # nettoie les cookies quand la session est terminée
 ├── components/            # composants d'interface, regroupés par domaine
 ├── hooks/                 # hooks client
 ├── lib/

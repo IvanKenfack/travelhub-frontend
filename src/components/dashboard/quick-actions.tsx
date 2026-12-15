@@ -12,11 +12,11 @@ interface Action {
 
 export function QuickActions({ currentTripId, nextTripId }: { currentTripId?: string; nextTripId?: string }) {
   const actions: Action[] = [
-    { href: "/trips/new", label: "Nouveau voyage", icon: Plus, tone: "teal" },
-    { href: "/trips", label: "Mes voyages", icon: Plane, tone: "blue" },
+    { href: "/voyages/nouveau", label: "Nouveau voyage", icon: Plus, tone: "teal" },
+    { href: "/voyages", label: "Mes voyages", icon: Plane, tone: "blue" },
   ];
-  if (currentTripId) actions.push({ href: `/trips/${currentTripId}`, label: "Voyage en cours", icon: MapPin, tone: "coral" });
-  if (nextTripId) actions.push({ href: `/trips/${nextTripId}`, label: "Prochain départ", icon: CalendarClock, tone: "plum" });
+  if (currentTripId) actions.push({ href: `/voyages/${currentTripId}`, label: "Voyage en cours", icon: MapPin, tone: "coral" });
+  if (nextTripId) actions.push({ href: `/voyages/${nextTripId}`, label: "Prochain départ", icon: CalendarClock, tone: "plum" });
 
   return (
     <Card className="h-full [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">

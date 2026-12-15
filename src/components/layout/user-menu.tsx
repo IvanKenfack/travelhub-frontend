@@ -27,7 +27,7 @@ export function UserMenu({ name, email }: { name: string; email?: string }) {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="py-2" render={<Link href="/profile" />}>
+        <DropdownMenuItem className="py-2" render={<Link href="/profil" />}>
           <UserPen />
           Mon profil
         </DropdownMenuItem>

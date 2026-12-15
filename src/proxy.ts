@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, REFRESH_COOKIE } from "@/lib/auth/constants";
 
-const AUTH_PAGES = ["/login", "/register"];
+const AUTH_PAGES = ["/connexion", "/inscription"];
 
 // Lit l'expiration sans vérifier la signature : c'est le rôle de Django
 function isFresh(token?: string): boolean {
@@ -63,12 +63,12 @@ export async function proxy(request: NextRequest) {
   // 2. Choisir la réponse
   let response: NextResponse;
   if (loggedOut && !isAuthPage) {
-    const url = new URL("/login", request.url);
-    url.searchParams.set("next", pathname + search);
-    if (hadSession) url.searchParams.set("expired", "1");
+    const url = new URL("/connexion", request.url);
+    url.searchParams.set("suivant", pathname + search);
+    if (hadSession) url.searchParams.set("expiree", "1");
     response = NextResponse.redirect(url);
   } else if (loggedIn && isAuthPage) {
-    response = NextResponse.redirect(new URL("/dashboard", request.url));
+    response = NextResponse.redirect(new URL("/tableau-de-bord", request.url));
   } else {
     response = NextResponse.next({ request });
   }
@@ -90,5 +90,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/trips/:path*", "/profile/:path*", "/login", "/register"],
+  matcher: ["/tableau-de-bord/:path*", "/voyages/:path*", "/profil/:path*", "/connexion", "/inscription"],
 };

@@ -19,11 +19,11 @@ export interface ActivityTarget {
   activityId?: string;
 }
 
-const destinationPath = (t: ActivityTarget) => `/trips/${t.tripId}/destinations/${t.destinationId}`;
+const destinationPath = (t: ActivityTarget) => `/voyages/${t.tripId}/destinations/${t.destinationId}`;
 
 //recalcul
 function refreshPages(target: ActivityTarget) {
-  revalidatePath(`/trips/${target.tripId}`); 
+  revalidatePath(`/voyages/${target.tripId}`); 
   revalidatePath(destinationPath(target));
 }
 

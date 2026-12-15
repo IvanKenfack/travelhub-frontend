@@ -14,7 +14,7 @@ export function TripActions({ tripId, titre }: { tripId: number; titre: string }
 
   return (
     <div className="flex gap-2">
-      <Link href={`/trips/${tripId}/edit`} className={`${buttonClass} text-slate-900`}>
+      <Link href={`/voyages/${tripId}/modifier`} className={`${buttonClass} text-slate-900`}>
         <Pencil className="size-4" />
         <span className="max-sm:sr-only">Modifier</span>
       </Link>
@@ -22,7 +22,7 @@ export function TripActions({ tripId, titre }: { tripId: number; titre: string }
         <Trash2 className="size-4" />
         <span className="max-sm:sr-only">Supprimer</span>
       </button>
-      <DeleteTripDialog tripId={tripId} titre={titre} open={deleting} onOpenChange={setDeleting} redirectTo="/trips" />
+      <DeleteTripDialog tripId={tripId} titre={titre} open={deleting} onOpenChange={setDeleting} redirectTo="/voyages" />
     </div>
   );
 }

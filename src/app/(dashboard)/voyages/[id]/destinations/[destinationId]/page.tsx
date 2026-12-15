@@ -29,16 +29,16 @@ export default async function DestinationPage({
     throw error; 
   });
 
-  // /trips/1/destinations/7 
+  // /voyages/1/destinations/7 
   if (destination.Voyage.idVoyage !== id) notFound();
 
   const activities = [...destination.Activite].sort((a, b) => a.date.localeCompare(b.date));
-  const newActivityHref = `/trips/${id}/destinations/${destinationId}/activities/new`;
+  const newActivityHref = `/voyages/${id}/destinations/${destinationId}/activites/nouvelle`;
 
   return (
     <div className="space-y-6">
       <Link
-        href={`/trips/${id}`}
+        href={`/voyages/${id}`}
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" />

@@ -22,7 +22,7 @@ export default async function NewDestinationPage({ params }: { params: Promise<{
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <Link
-        href={`/trips/${id}`}
+        href={`/voyages/${id}`}
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" />

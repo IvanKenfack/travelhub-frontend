@@ -27,7 +27,7 @@ export function TripCard({ trip }: { trip: TripItem }) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         <h2 className="line-clamp-2 text-[15px] font-semibold break-words">
           {/* after:inset-0 : toute la carte est cliquable, avec un seul lien pour les lecteurs d'écran */}
-          <Link href={`/trips/${trip.id_voyage}`} className="outline-none after:absolute after:inset-0">
+          <Link href={`/voyages/${trip.id_voyage}`} className="outline-none after:absolute after:inset-0">
             {trip.titre}
           </Link>
         </h2>

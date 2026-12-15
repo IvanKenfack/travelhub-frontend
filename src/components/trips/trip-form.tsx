@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, CircleAlert, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { saveTripAction, type TripFormState } from "@/app/(dashboard)/trips/actions";
+import { saveTripAction, type TripFormState } from "@/app/(dashboard)/voyages/actions";
 import { TextField } from "@/components/forms/text-field";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,7 +42,7 @@ export function TripForm({ trip }: { trip?: Voyage }) {
       setState(result);
       if (result.savedId === undefined) return;
       toast.success(trip ? "Voyage modifié." : "Voyage créé.");
-      router.push(`/trips/${result.savedId}`);
+      router.push(`/voyages/${result.savedId}`);
     });
   }
 
@@ -106,7 +106,7 @@ export function TripForm({ trip }: { trip?: Voyage }) {
           </div>
         </CardContent>
         <CardFooter className="justify-end gap-2.5">
-          <Link href={trip ? `/trips/${trip.id_voyage}` : "/trips"} className={cn(buttonVariants({ variant: "outline" }), "h-[38px] bg-card px-4")}>
+          <Link href={trip ? `/voyages/${trip.id_voyage}` : "/voyages"} className={cn(buttonVariants({ variant: "outline" }), "h-[38px] bg-card px-4")}>
             Annuler
           </Link>
           <Button type="submit" disabled={pending} className="h-[38px] px-4">

@@ -35,7 +35,7 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
       <TripCover tripId={trip.idVoyage} image={cover} sizes="(min-width: 1024px) 80vw, 100vw" mountains className="rounded-xl">
         <div className="flex min-h-[230px] flex-col justify-between gap-8 p-4 text-white sm:p-6">
           <div className="flex justify-between gap-3">
-            <Link href="/trips" className="inline-flex h-9 items-center gap-2 rounded-lg bg-black/35 px-3 text-sm font-medium outline-none hover:bg-black/50 focus-visible:ring-3 focus-visible:ring-white/60">
+            <Link href="/voyages" className="inline-flex h-9 items-center gap-2 rounded-lg bg-black/35 px-3 text-sm font-medium outline-none hover:bg-black/50 focus-visible:ring-3 focus-visible:ring-white/60">
               <ArrowLeft className="size-4" />
               <span className="max-sm:sr-only">Retour</span>
             </Link>
@@ -67,7 +67,7 @@ export default async function TripPage({ params }: { params: Promise<{ id: strin
             </div>
             {isOwner && (
               <Link
-                href={`/trips/${trip.idVoyage}/destinations/new`}
+                href={`/voyages/${trip.idVoyage}/destinations/nouvelle`}
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
                 <Plus className="size-4" />

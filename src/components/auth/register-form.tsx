@@ -5,7 +5,7 @@ import { Loader2, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/forms/text-field";
 import { PasswordField } from "@/components/forms/password-field";
-import { registerAction } from "@/app/(auth)/register/actions";
+import { registerAction } from "@/app/(auth)/inscription/actions";
 import { readRegisterForm, validateRegister, type RegisterFieldErrors } from "@/lib/validation/auth";
 import type { RegisterState } from "@/types/authentification";
 

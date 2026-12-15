@@ -4,7 +4,7 @@ import { useRef, useState, useTransition, type ChangeEvent } from "react";
 import Image from "next/image";
 import { ImagePlus, Loader2, Star, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
-import { deleteTripImageAction, setTripCoverAction, uploadTripImageAction } from "@/app/(dashboard)/trips/[id]/actions";
+import { deleteTripImageAction, setTripCoverAction, uploadTripImageAction } from "@/app/(dashboard)/voyages/[id]/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";

@@ -11,7 +11,7 @@ export function CurrentTripCard({ trip, cover, today }: { trip: VoyageApercu; co
   const progress = tripProgress(trip, today);
 
   return (
-    <Link href={`/trips/${trip.idVoyage}`} className="block h-full rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+    <Link href={`/voyages/${trip.idVoyage}`} className="block h-full rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
       <TripCover tripId={trip.idVoyage} image={cover} sizes="(min-width: 1280px) 50vw, 100vw" mountains className="h-full min-h-[200px] rounded-xl lg:min-h-[370px]">
         <div className="flex h-full min-h-[inherit] flex-col justify-between gap-8 p-4 text-white sm:p-7">
           <StatusBadge statut={trip.statut} detail={progress && `Jour ${progress.day}/${progress.total}`} />
