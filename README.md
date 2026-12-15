@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelHub — Front-end
 
-## Getting Started
+Front-end de TravelHub (TP2, INF37407 — Technologies de l'inforoute) : une application Next.js pour planifier ses voyages, leurs destinations et leurs activités. Elle consomme l'API Django réalisée au TP1.
 
-First, run the development server:
+Déployé sur Vercel : https://travelhub-frontend-eight.vercel.app
+
+## Fonctionnalités
+
+- Inscription, connexion et déconnexion (jetons JWT dans des cookies `httpOnly`, rafraîchis automatiquement par `src/proxy.ts`)
+- Tableau de bord : voyage en cours, voyages à venir, activités, actions rapides
+- Voyages : liste, création, modification, suppression, photos (stockées dans Supabase Storage)
+- Destinations : ajout, modification, suppression, météo et informations sur le pays
+- Activités : ajout, modification, suppression
+- Profil utilisateur
+- États de chargement, pages d'erreur et pages introuvables
+
+## Technologies
+
+- Next.js 16 (App Router, Server Components, Server Actions), React 19, TypeScript
+- Tailwind CSS 4, shadcn/ui, Base UI, lucide-react, sonner
+- Zod pour la validation des formulaires
+- Supabase (Storage + table `trip_images`) pour les photos des voyages
+- Vitest et Testing Library pour les tests
+
+## Prérequis
+
+- Node.js 20 ou plus récent
+- L'API TravelHub (Django, TP1) accessible localement ou en ligne
+- Un projet Supabase (pour les photos)
+
+## Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Remplir `.env.local` :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Description |
+| --- | --- |
+| `TRAVELHUB_API_URL` | URL de l'API Django, sans `/` final (ex. `http://localhost:8000`) |
+| `SUPABASE_URL` | URL du projet Supabase (Project Settings) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé secrète Supabase, utilisée côté serveur seulement. Ne jamais la préfixer par `NEXT_PUBLIC_` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Dans Supabase, exécuter une fois `supabase/schema.sql` (SQL Editor → New query → Run) pour créer le bucket `trip-images` et la table `trip_images`.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev     # serveur de développement sur http://localhost:3000
+npm run build   # build de production
+npm start       # lance le build de production
+npm run lint    # ESLint
+npm test        # tests Vitest
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── (auth)/            # connexion et inscription
+│   ├── (dashboard)/       # pages protégées : tableau de bord, voyages, destinations, activités, profil
+│   ├── api/destinations/  # route qui relaie la météo et les infos pays de l'API
+│   └── session-expired/   # nettoie les cookies quand la session est terminée
+├── components/            # composants d'interface, regroupés par domaine
+├── hooks/                 # hooks client
+├── lib/
+│   ├── api/               # appels à l'API Django (REST et GraphQL)
+│   ├── auth/              # session et cookies
+│   ├── supabase/          # accès au stockage des photos
+│   └── validation/        # schémas Zod
+├── types/                 # types partagés
+├── __tests__/             # tests Vitest
+└── proxy.ts               # rafraîchit le jeton d'accès et protège les routes
+docs/                      # notes pour le rapport (modifications du back-end, stratégies de rendu)
+supabase/schema.sql        # schéma Supabase
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les appels à l'API Django passent par le serveur Next.js : les jetons ne sont jamais exposés au navigateur.
