@@ -29,6 +29,26 @@ describe("Validation du formulaire de destination", () => {
     const { errors } = validateDestination({ ville: "   ", pays: "Japon", dateArrivee: "2027-04-02", dateDepart: "2027-04-07" });
     expect(errors.ville).toBe("La ville est obligatoire.");
   });
+
+  it("refuse des dates hors de la durée du voyage", () => {
+    const voyage = { dateDebut: "2027-04-01", dateFin: "2027-04-10" };
+    const { data, errors } = validateDestination(
+      { ville: "Kyoto", pays: "Japon", dateArrivee: "2027-03-30", dateDepart: "2027-04-12" },
+      voyage,
+    );
+    expect(data).toBeNull();
+    expect(errors.dateArrivee).toMatch(/^Choisissez une date entre le/);
+    expect(errors.dateDepart).toMatch(/^Choisissez une date entre le/);
+  });
+
+  it("accepte des dates aux bornes du voyage", () => {
+    const voyage = { dateDebut: "2027-04-01", dateFin: "2027-04-10" };
+    const { data } = validateDestination(
+      { ville: "Kyoto", pays: "Japon", dateArrivee: "2027-04-01", dateDepart: "2027-04-10" },
+      voyage,
+    );
+    expect(data).not.toBeNull();
+  });
 });
 
 describe("Validation du formulaire d'activité", () => {

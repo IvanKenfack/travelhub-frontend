@@ -28,7 +28,11 @@ export default async function EditDestinationPage({
         <h1 className="text-2xl font-bold tracking-tight">Modifier la destination</h1>
         <p className="text-sm text-muted-foreground">{destination.ville}, {destination.pays}</p>
       </div>
-      <DestinationForm tripId={id} destination={destination} />
+      <DestinationForm
+        tripId={id}
+        tripPeriod={{ dateDebut: destination.Voyage.dateDebut, dateFin: destination.Voyage.dateFin }}
+        destination={destination}
+      />
     </div>
   );
 }

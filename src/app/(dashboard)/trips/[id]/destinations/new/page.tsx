@@ -32,7 +32,7 @@ export default async function NewDestinationPage({ params }: { params: Promise<{
         <h1 className="text-2xl font-bold tracking-tight">Nouvelle destination</h1>
         <p className="text-sm text-muted-foreground">Ajoutez une étape au voyage « {trip.titre} ».</p>
       </div>
-      <DestinationForm tripId={id} />
+      <DestinationForm tripId={id} tripPeriod={{ dateDebut: trip.dateDebut, dateFin: trip.dateFin }} />
     </div>
   );
 }

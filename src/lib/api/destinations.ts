@@ -12,6 +12,8 @@ export interface DestinationDetail extends Destination {
   Voyage: {
     idVoyage: string;
     titre: string;
+    dateDebut: string;
+    dateFin: string;
     proprietaire: Pick<Utilisateur, "idUtilisateur"> | null;
   };
 }
@@ -22,7 +24,7 @@ const DESTINATION_DETAIL_QUERY = /* GraphQL */ `
     destination(id: $id) {
       idDestination ville pays dateArrivee dateDepart
       Activite { idActivite nom description date cout categorie }
-      Voyage { idVoyage titre proprietaire { idUtilisateur } }
+      Voyage { idVoyage titre dateDebut dateFin proprietaire { idUtilisateur } }
     }
   }
 `;

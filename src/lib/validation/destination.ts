@@ -1,4 +1,11 @@
 import { z } from "zod";
+import { formatShortDay } from "@/lib/format";
+
+/** Durée du voyage : les dates d'une destination doivent rester dans cet intervalle */
+export interface TripPeriod {
+  dateDebut: string;
+  dateFin: string;
+}
 
 export const destinationSchema = z
   .object({
@@ -14,9 +21,19 @@ export const destinationSchema = z
 
 export type DestinationFormValues = z.infer<typeof destinationSchema>;
 
+/** Schéma complété par la durée du voyage (dates « AAAA-MM-JJ » : la comparaison de textes suffit) */
+function schemaFor(period?: TripPeriod) {
+  if (!period) return destinationSchema;
+  const message = `Choisissez une date entre le ${formatShortDay(period.dateDebut)} et le ${formatShortDay(period.dateFin)}.`;
+  const inTrip = (date: string) => !date || (date >= period.dateDebut && date <= period.dateFin);
+  return destinationSchema
+    .refine((d) => inTrip(d.dateArrivee), { message, path: ["dateArrivee"] })
+    .refine((d) => inTrip(d.dateDepart), { message, path: ["dateDepart"] });
+}
+
 /**peut enoyer un message d'erreur par champ */
-export function validateDestination(input: unknown) {
-  const result = destinationSchema.safeParse(input);
+export function validateDestination(input: unknown, period?: TripPeriod) {
+  const result = schemaFor(period).safeParse(input);
   if (result.success) return { data: result.data, errors: {} as Record<string, string> };
 
   const errors: Record<string, string> = {};

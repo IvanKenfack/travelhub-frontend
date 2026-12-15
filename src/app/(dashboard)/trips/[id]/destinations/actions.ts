@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createDestination, deleteDestination, updateDestination } from "@/lib/api/destinations";
 import { ApiError } from "@/lib/api/errors";
+import { getTrip } from "@/lib/api/trips";
 import { validateDestination } from "@/lib/validation/destination";
 
 export interface DestinationFormState {
@@ -31,11 +32,13 @@ export async function saveDestinationAction(
     dateDepart: String(formData.get("dateDepart") ?? ""),
   };
 
-  const { data, errors } = validateDestination(values);
-  if (!data) return { errors, values };
-
   let destinationId = target.destinationId;
   try {
+    // Dates du voyage relues côté serveur : celles du navigateur ne sont pas fiables
+    const { dateDebut, dateFin } = await getTrip(target.tripId);
+    const { data, errors } = validateDestination(values, { dateDebut, dateFin });
+    if (!data) return { errors, values };
+
     if (destinationId) {
       await updateDestination(destinationId, data); // mutation modifierDestination
     } else {
