@@ -60,6 +60,28 @@ export async function getTripCovers(tripIds: (number | string)[]): Promise<TripC
   return covers; // vide en cas de panne : les dégradés s'affichent à la place
 }
 
+export async function getImagesByTrip(tripIds: (number | string)[]): Promise<Record<string, ImageVoyage[]> | null> {
+  if (tripIds.length === 0) return {};
+  try {
+    const { data, error } = await getSupabase()
+      .from(TABLE)
+      .select("id, trip_id, path, is_cover")
+      .in("trip_id", tripIds)
+      .order("created_at");
+    check(error, "Photos indisponibles.");
+
+    const byTrip: Record<string, ImageVoyage[]> = {};
+    const rows: { id: string; trip_id: number; path: string; is_cover: boolean }[] = data ?? [];
+    for (const row of rows) {
+      (byTrip[row.trip_id] ??= []).push({ id: row.id, url: publicUrl(row.path), isCover: row.is_cover });
+    }
+    return byTrip;
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error;
+    return null;
+  }
+}
+
 export async function addTripImage(tripId: number, bytes: Uint8Array, type: ImageType) {
   const supabase = getSupabase();
   // Nom aléatoire : le nom d'origine pourrait être privé, invalide ou déjà pris

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { House, LogOut, Plane } from "lucide-react";
+import { CalendarDays, House, Images, LogOut, MapPin, Plane } from "lucide-react";
 import { logoutAction } from "@/lib/auth/actions";
 import { summarizeTrips, tripProgress } from "@/lib/dashboard";
 import { todayIso } from "@/lib/format";
@@ -32,8 +32,26 @@ export function Sidebar() {
           <Plane className="size-5" />
           Mes voyages
           <Suspense>
-            <TripCount />
+            <Count of="voyages" />
           </Suspense>
+        </NavLink>
+        <NavLink href="/destinations" className={itemClass} activeClassName={activeClass}>
+          <MapPin className="size-5" />
+          Destinations
+          <Suspense>
+            <Count of="destinations" />
+          </Suspense>
+        </NavLink>
+        <NavLink href="/activites" className={itemClass} activeClassName={activeClass}>
+          <CalendarDays className="size-5" />
+          Activités
+          <Suspense>
+            <Count of="activites" />
+          </Suspense>
+        </NavLink>
+        <NavLink href="/galerie" className={itemClass} activeClassName={activeClass}>
+          <Images className="size-5" />
+          Galerie
         </NavLink>
       </nav>
 
@@ -54,12 +72,18 @@ export function Sidebar() {
   );
 }
 
-async function TripCount() {
+async function Count({ of }: { of: "voyages" | "destinations" | "activites" }) {
   const data = await getLayoutData();
   if (!data) return null;
+  const destinations = data.mesVoyages.flatMap((trip) => trip.Destinations);
+  const count = {
+    voyages: data.mesVoyages.length,
+    destinations: destinations.length,
+    activites: destinations.reduce((sum, destination) => sum + destination.Activite.length, 0),
+  }[of];
   return (
     <span className="ml-auto rounded-full bg-white/10 px-2.5 text-xs leading-6 text-slate-300">
-      {data.mesVoyages.length}
+      {count}
     </span>
   );
 }
