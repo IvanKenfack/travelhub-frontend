@@ -11,10 +11,12 @@ export const metadata: Metadata = { title: "Connexion · TravelHub" };
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ suivant?: string; expiree?: string }>;
+  // next et expired : paramètres des anciennes adresses anglaises (/login?next=…&expired=1)
+  searchParams: Promise<{ suivant?: string; expiree?: string; next?: string; expired?: string }>;
 }) {
-  const { suivant, expiree } = await searchParams;
-  const nextPath = safePath(suivant);
+  const params = await searchParams;
+  const nextPath = safePath(params.suivant ?? params.next);
+  const expiree = params.expiree ?? params.expired;
 
   return (
     <AuthShell hero={<LoginHero />}>

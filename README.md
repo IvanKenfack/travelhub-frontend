@@ -77,6 +77,8 @@ Toutes les adresses sont en français. Les pages sous `/tableau-de-bord`, `/voya
 | `/session-expiree` | Supprime les cookies de session puis redirige vers `/connexion` |
 | `/api/destinations/[id]/meteo` et `/pays` | Relaie la météo et les informations du pays depuis l'API Django |
 
+Les anciennes adresses anglaises (`/trips/…`, `/login`, `/dashboard`, etc.) redirigent vers leur équivalent français : voir `redirects()` dans `next.config.ts`.
+
 ## Structure
 
 ```
