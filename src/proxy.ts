@@ -90,5 +90,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/tableau-de-bord/:path*", "/voyages/:path*", "/profil/:path*", "/connexion", "/inscription"],
+    matcher: [
+    "/tableau-de-bord/:path*", "/voyages/:path*", "/destinations/:path*", "/activites/:path*", "/galerie/:path*",
+    "/profil/:path*", "/connexion", "/inscription",
+  ],
 };
